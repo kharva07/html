@@ -1,0 +1,957 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter & Co. | Online Reading Library</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:#f8f6f0;color:#29372f}
+button,input{font:inherit}
+button{cursor:pointer;border:0}
+.hidden{display:none!important}
+.serif{font-family:'Playfair Display',serif}
+.logo{font-size:24px;font-weight:700;letter-spacing:-1px}
+.logo span{color:#b89b6c}
+.logo b{background:#344b40;color:white;padding:5px 10px;border-radius:50%;margin-right:6px}
+.btn{background:#344b40;color:white;padding:13px 23px;border-radius:4px;font-size:13px;transition:.3s}
+.btn:hover{background:#526b59;transform:translateY(-2px)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn-light{background:#eee8da;color:#344b40}
+input{width:100%;padding:13px;border:1px solid #dedbd1;border-radius:4px;margin:8px 0 18px;outline:none}
+input:focus{border-color:#526b59}
+label{font-size:12px;font-weight:600}
+.eyebrow{font-size:10px;letter-spacing:3px;color:#b99b6a;font-weight:700}
+.message{font-size:12px;margin:12px 0;color:#a04e40;line-height:1.6}
+
+/* AUTH */
+#auth{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+.auth-left{background:#344b40;color:white;padding:65px;display:flex;flex-direction:column;justify-content:space-between}
+.auth-left h1{font-size:65px;line-height:1.1;margin:65px 0 20px}
+.auth-left h1 em{color:#d7bb8d}
+.auth-left p{color:#d2d9d1;line-height:1.8;max-width:400px}
+.auth-right{display:flex;align-items:center;justify-content:center;padding:35px}
+.auth-box{width:100%;max-width:390px}
+.auth-box h2{font-size:40px;margin:20px 0 10px}
+.tabs{display:flex;gap:30px;border-bottom:1px solid #ddd;margin:30px 0}
+.tabs button{background:none;padding:12px 0;color:#888}
+.tabs button.active{color:#344b40;border-bottom:2px solid #344b40}
+.auth-form{display:none}
+.auth-form.active{display:block}
+.full{width:100%;margin-top:10px}
+
+/* NAV */
+nav{min-height:80px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:15px 7%;border-bottom:1px solid #eee;position:sticky;top:0;z-index:10}
+.nav-links{display:flex;gap:30px}
+.nav-links a{color:#687168;text-decoration:none;font-size:13px}
+.user{font-size:13px}
+
+/* DASHBOARD */
+.container{max-width:1200px;margin:auto;padding:35px 25px}
+.hero{background:#344b40;color:white;min-height:390px;padding:65px;display:flex;align-items:center;justify-content:space-between;overflow:hidden}
+.hero h1{font:55px/1.15 'Playfair Display';margin:15px 0}
+.hero h1 em{color:#d5b98b}
+.hero p{color:#d3d9d2;font-size:13px;line-height:1.8;margin-bottom:25px;max-width:420px}
+.hero-art{font-size:145px;filter:drop-shadow(12px 20px 12px #15291e66);padding:20px}
+.section-title{display:flex;justify-content:space-between;align-items:end;margin:65px 0 25px}
+.section-title h2{font-size:36px;font-weight:500}
+.section-title p{font-size:12px;color:#899087;margin-top:7px}
+.books{display:grid;grid-template-columns:repeat(4,1fr);gap:25px}
+.book{background:white;padding:12px;transition:.3s}
+.book:hover{transform:translateY(-6px);box-shadow:0 12px 25px #00000010}
+.cover{height:260px;display:flex;flex-direction:column;justify-content:space-between;padding:22px;color:white;background-size:cover;background-position:center;position:relative;overflow:hidden}
+.cover:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent,#17251fbb)}
+.cover h3,.cover small{z-index:1;position:relative}
+.cover h3{font:27px 'Playfair Display'}
+.cover small{font-size:9px;letter-spacing:2px}
+.book h4{font:17px 'Playfair Display';margin:13px 0 5px}
+.book p{font-size:11px;color:#92968d}
+.book button{background:none;color:#47654f;font-size:12px;font-weight:700;margin:12px 0 5px}
+.tag{font-size:9px;background:#e9eee8;color:#48604b;padding:5px 8px;display:inline-block}
+
+/* MEMBERSHIP */
+.subscription{background:#eae5d9;padding:50px;margin-top:75px;display:flex;justify-content:space-between;align-items:center}
+.subscription h2{font:43px 'Playfair Display';margin:15px 0}
+.subscription p{font-size:13px;color:#777;margin-bottom:20px}
+.price{font:40px 'Playfair Display';color:#344b40}
+
+/* READER */
+#reader{min-height:100vh;background:#f8f6f0}
+.reader-top{padding:25px 7%;background:white;display:flex;justify-content:space-between;align-items:center}
+.reader-content{max-width:850px;margin:35px auto;background:white;padding:40px;box-shadow:0 10px 35px #0000000c;border-radius:8px}
+.reader-content h1{font:48px 'Playfair Display';margin:20px 0}
+.reader-author{font-size:13px;color:#999;margin-bottom:25px}
+.page-image{width:100%;height:350px;object-fit:cover;border-radius:6px;margin:25px 0}
+.page-text{font:18px/2 'Playfair Display';color:#50564f;white-space:pre-line}
+.page-progress{height:5px;background:#e8e8e0;margin-top:30px;border-radius:10px;overflow:hidden}
+.page-progress-bar{height:100%;background:#344b40;transition:.3s}
+.page-controls{display:flex;justify-content:space-between;align-items:center;margin-top:25px;border-top:1px solid #eee;padding-top:25px}
+.page-number{font-size:13px;color:#888}
+footer{text-align:center;padding:35px;color:#92968d;font-size:11px;margin-top:30px}
+
+@media(max-width:800px){
+#auth{grid-template-columns:1fr}
+.auth-left{display:none}
+.auth-right{min-height:100vh}
+nav{padding:15px 4%;gap:12px;flex-wrap:wrap}
+.nav-links{gap:13px;order:3;width:100%;justify-content:center}
+.user{font-size:11px}
+.hero{padding:35px 25px;min-height:350px}
+.hero h1{font-size:40px}
+.hero-art{font-size:80px}
+.books{grid-template-columns:repeat(2,1fr);gap:12px}
+.cover{height:220px;padding:14px}
+.section-title h2{font-size:28px}
+.subscription{padding:30px 20px;display:block}
+.price{margin:20px 0}
+.reader-content{padding:20px;margin:15px}
+.reader-content h1{font-size:36px}
+.page-image{height:220px}
+.page-text{font-size:16px}
+}
+@media(max-width:400px){
+.books{grid-template-columns:1fr}
+.cover{height:280px}
+.hero-art{display:none}
+.page-controls{gap:8px}
+.page-controls .btn{padding:11px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN / REGISTRATION -->
+<section id="auth">
+
+<div class="auth-left">
+<div class="logo"><b>C</b> chapter<span>&co.</span></div>
+<div>
+<div class="eyebrow">A WORLD OF STORIES</div>
+<h1>Escape into<br><em>another world.</em></h1>
+<p>Discover beautiful stories, explore new ideas and make reading a part of your everyday life.</p>
+</div>
+<p>“Reading is dreaming with open eyes.”</p>
+</div>
+
+<div class="auth-right">
+<div class="auth-box">
+<div class="logo">Chapter<span>&Co.</span></div>
+<h2 class="serif">Welcome, reader.</h2>
+<p style="font-size:13px;color:#888">Your next favourite book is waiting for you.</p>
+
+<div class="tabs">
+<button class="active" onclick="showForm('login',this)">Login</button>
+<button onclick="showForm('register',this)">Create Account</button>
+</div>
+
+<form class="auth-form active" id="login" onsubmit="loginUser(event)">
+<label>Email Address</label>
+<input type="email" id="loginEmail" placeholder="Enter your email" required>
+<label>Password</label>
+<input type="password" id="loginPass" placeholder="Enter password" required>
+<button class="btn full">Login to Library →</button>
+</form>
+
+<form class="auth-form" id="register" onsubmit="registerUser(event)">
+<label>Full Name</label>
+<input type="text" id="regName" placeholder="Enter your name" required>
+<label>Email Address</label>
+<input type="email" id="regEmail" placeholder="Enter your email" required>
+<label>Password</label>
+<input type="password" id="regPass" minlength="6" placeholder="Create password" required>
+<button class="btn full">Create My Account →</button>
+</form>
+<p id="authMsg" class="message"></p>
+</div>
+</div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="hidden">
+
+<nav>
+<div class="logo"><b>C</b> Chapter<span>&Co.</span></div>
+<div class="nav-links">
+<a href="#home">Home</a>
+<a href="#library">Available Books</a>
+<a href="#membership">Subscription</a>
+</div>
+<div class="user">Hello, <b id="userName">Reader</b> |
+<button onclick="logout()" style="background:none;color:#a05d4b">Logout</button>
+</div>
+</nav>
+
+<div class="container">
+
+<section class="hero" id="home">
+<div>
+<div class="eyebrow">YOUR PERSONAL READING SPACE</div>
+<h1>Every book is<br>a new <em>journey.</em></h1>
+<p>Find your next favourite story. Explore our handpicked collection and discover a world beyond imagination.</p>
+<button class="btn btn-light" onclick="document.getElementById('library').scrollIntoView()">Explore Books ↓</button>
+</div>
+<div class="hero-art">📚</div>
+</section>
+
+<div class="section-title" id="library">
+<div>
+<div class="eyebrow">EXPLORE OUR COLLECTION</div>
+<h2 class="serif">Available Books</h2>
+<p>Stories selected especially for curious minds.</p>
+</div>
+<span class="tag">OUR LIBRARY</span>
+</div>
+
+<div class="books" id="bookGrid"></div>
+
+<section class="subscription" id="membership">
+<div>
+<div class="eyebrow">CHAPTER & CO. MEMBERSHIP</div>
+<h2>Read without<br>limits.</h2>
+<p>Unlock our complete library and discover unlimited stories.</p>
+<button class="btn" onclick="subscribe()">Get 30 Days Membership →</button>
+<p id="subMsg" style="margin-top:12px"></p>
+</div>
+<div>
+<div class="price">₹199 <small style="font-size:13px">/ month</small></div>
+<p>Demo subscription price</p>
+<span class="tag">UNLIMITED READING</span>
+</div>
+</section>
+</div>
+<footer>CHAPTER & CO. · A LITTLE MORE READING, A LITTLE MORE MAGIC.</footer>
+</section>
+
+<!-- READER -->
+<section id="reader" class="hidden">
+<div class="reader-top">
+<div class="logo">Chapter<span>&Co.</span></div>
+<button class="btn" onclick="goBack()">← Back to Library</button>
+</div>
+<div class="reader-content">
+<div class="eyebrow" id="readCategory"></div>
+<h1 id="readTitle"></h1>
+<div class="reader-author" id="readAuthor"></div>
+<hr style="border:0;border-top:1px solid #ddd">
+<div id="readText"></div>
+</div>
+</section>
+
+<script>
+
+// BOOK DATA: 3 BOOKS, 10 PAGES EACH
+
+const books=[
+const bookData = [
+
+{
+title:"The Last Promise",
+author:"Emily Rose",
+category:"ROMANCE",
+free:true,
+image:"https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=900",
+chapters:[
+"Two strangers met on a rainy evening in a small coffee shop. Neither knew that this meeting would change their lives forever.",
+"Emma discovered that Daniel was a writer who had stopped believing in love after a painful experience.",
+"They started meeting every Sunday. Their conversations slowly became the happiest part of their week.",
+"Daniel shared his unfinished novel with Emma. For the first time, he felt someone understood his feelings.",
+"An unexpected opportunity forced Emma to move to another city. Neither was ready to say goodbye.",
+"They promised to stay connected, but distance slowly created misunderstandings between them.",
+"Emma found an old letter Daniel had written before she left. It contained words he had never been brave enough to say.",
+"She returned to the coffee shop where they had first met. Daniel was sitting at their favourite table.",
+"They finally talked honestly about their fears, dreams and feelings. They understood that love required trust.",
+"Daniel completed his novel and dedicated it to Emma. Their story became a beautiful reminder that some promises deserve a second chance."
+]
+},
+
+{
+title:"Secrets of the Night",
+author:"Oliver Blake",
+category:"MYSTERY",
+free:false,
+image:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=900",
+chapters:[
+"At midnight, a mysterious phone call reached detective Alex Morgan. The caller knew something about a case that had remained unsolved for twenty years.",
+"Alex visited an abandoned mansion where the original investigation had begun. Inside, he discovered a photograph hidden behind an old painting.",
+"The photograph showed five people standing together. One of them looked exactly like a person Alex had recently interviewed.",
+"A second message arrived with a strange symbol. Alex recognised it from an old newspaper report.",
+"He visited a retired journalist who remembered the mysterious disappearance of a wealthy businessman.",
+"The journalist revealed that the businessman had been investigating a secret organisation before disappearing.",
+"Alex followed the clues to an underground archive. There he found documents that connected several influential people.",
+"Someone had been watching Alex. His office was searched, and important evidence disappeared overnight.",
+"He discovered that the caller was the missing businessman's daughter, who had been hiding the truth for years.",
+"Alex finally uncovered the secret. The mystery had never been about a disappearance alone, but about a hidden truth that someone wanted buried forever."
+]
+},
+
+{
+title:"The Lost Kingdom",
+author:"Ava Collins",
+category:"FANTASY",
+free:true,
+image:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=900",
+chapters:[
+"Deep inside an enchanted forest, a young girl named Lily discovered a golden key buried beneath an ancient tree.",
+"The key opened a mysterious stone gate that had been hidden for hundreds of years.",
+"Beyond the gate was a kingdom where rivers glowed and trees whispered forgotten stories.",
+"Lily met a young guardian who explained that the kingdom had lost its magical crown.",
+"Without the crown, the kingdom's protective light was slowly disappearing.",
+"Together they travelled through mountains and mysterious valleys searching for the missing crown.",
+"They faced riddles, magical creatures and a dangerous bridge guarded by an ancient spirit.",
+"At the heart of a forgotten castle, Lily discovered that the crown had been hidden by the kingdom's former ruler.",
+"She returned the crown to its rightful place, restoring the kingdom's magic and bringing hope to its people.",
+"Lily returned home with the golden key. She knew that the magical kingdom would always remain part of her story."
+]
+},
+
+{
+title:"Beyond the Ocean",
+author:"James Carter",
+category:"ADVENTURE",
+free:false,
+image:"https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=900",
+chapters:[
+"Captain Noah received an old map showing an island that did not appear on any modern navigation chart.",
+"He gathered a small crew and prepared a sailing boat for a journey across the open ocean.",
+"During the voyage, they discovered a floating bottle containing a message written many decades earlier.",
+"A powerful storm pushed the boat far away from its planned route, leaving the crew surrounded by unfamiliar waters.",
+"They spotted an island filled with unusual plants and mysterious stone structures.",
+"Inside a cave, Noah discovered a collection of old journals describing a lost civilisation.",
+"The journals revealed that the island held a secret treasure, but finding it required solving an ancient puzzle.",
+"The crew worked together to understand the clues and locate the hidden chamber.",
+"Instead of gold, they discovered valuable historical records that could change the understanding of ancient exploration.",
+"Noah returned home with the journals, knowing that his greatest treasure was the discovery itself."
+]
+},
+
+{
+title:"The Haunted House",
+author:"Sophia Black",
+category:"HORROR",
+free:false,
+image:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=900",
+chapters:[
+"A family moved into an old house at the edge of a quiet village. The neighbours warned them never to enter the locked upper room.",
+"On their first night, strange footsteps echoed across the empty hallway.",
+"Young Ethan discovered an old diary inside a cupboard. Its pages described unusual events from the past.",
+"Every night, the grandfather clock stopped at exactly the same moment.",
+"Ethan began hearing a voice calling his name from the upper floor.",
+"His sister discovered an old family photograph with a mysterious figure standing behind their grandparents.",
+"They searched the house and found a hidden staircase leading to a forgotten room.",
+"Inside, they discovered letters revealing the tragic history of the previous family.",
+"The family understood why the house had remained empty for so many years and decided to uncover the truth.",
+"After discovering the final secret, the strange sounds stopped. But one question remained: who had opened the locked door?"
+]
+},
+
+{
+title:"The Missing Clue",
+author:"Daniel Scott",
+category:"DETECTIVE",
+free:true,
+image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900",
+chapters:[
+"A famous painting disappeared from a private museum during a crowded exhibition.",
+"Detective Ryan was assigned the case. He interviewed the guards and examined the empty display.",
+"A small piece of blue fabric was discovered near the window.",
+"Security footage showed that someone had entered the museum before opening time.",
+"Ryan discovered that the museum manager had recently received an unusual package.",
+"The package contained an old photograph showing the painting in a different location.",
+"Ryan interviewed the artist's grandson, who revealed that the painting had a hidden signature.",
+"Using the signature, Ryan discovered a secret compartment in the museum's storage room.",
+"The missing painting was found inside the compartment, along with evidence of a carefully planned theft.",
+"Ryan solved the mystery and learned that the smallest clues often reveal the biggest truths."
+]
+},
+
+{
+title:"Letters from Paris",
+author:"Isabella Moore",
+category:"ROMANCE",
+free:false,
+image:"https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=900",
+chapters:[
+"Olivia travelled to Paris to begin a new chapter of her life after graduating from university.",
+"At a small bookshop, she found a collection of handwritten letters hidden inside an old novel.",
+"The letters belonged to two people who had fallen in love many years earlier.",
+"Curious about their story, Olivia began searching for the people mentioned in the letters.",
+"She met Lucas, a local photographer who offered to help her explore the city.",
+"Together they visited old streets, beautiful gardens and places mentioned in the letters.",
+"Olivia discovered that the letters had never reached their intended recipient.",
+"She and Lucas decided to find the family connected to the old love story.",
+"The final letter revealed a beautiful message about forgiveness and second chances.",
+"Olivia returned home with a new understanding of love and an unexpected feeling for Lucas."
+]
+},
+
+{
+title:"Beyond the Stars",
+author:"Rohan Mehta",
+category:"SCIENCE FICTION",
+free:false,
+image:"https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=900",
+chapters:[
+"Aarav loved watching stars and dreamed of travelling beyond Earth.",
+"One evening, his telescope detected a mysterious signal from deep space.",
+"Scientists discovered that the signal contained coordinates of an unknown planet.",
+"Aarav joined a research mission and began training for an extraordinary journey.",
+"His spacecraft travelled beyond Earth, revealing a beautiful universe.",
+"The team discovered a planet covered with unusual mountains and glowing lakes.",
+"An ancient recording described a civilisation that had disappeared thousands of years earlier.",
+"A technical problem threatened the mission, but the astronauts worked together.",
+"They repaired the spacecraft and successfully transmitted their discovery to Earth.",
+"Aarav returned home inspired to explore more mysteries of the universe."
+]
+},
+
+{
+title:"The Secret Garden",
+author:"Mira Shah",
+category:"FICTION",
+free:true,
+image:"https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=900",
+chapters:[
+"Anaya discovered an abandoned garden behind an old wooden gate.",
+"She found a mysterious letter hidden beneath a rose plant.",
+"The letter described an enormous tree with a secret carved into its trunk.",
+"Behind the tree, Anaya discovered a narrow path leading to a forgotten pond.",
+"She began planting new flowers and cleaning the garden.",
+"An old man named Raman offered to help her restore the beautiful place.",
+"Birds and butterflies slowly returned as the garden became alive again.",
+"Raman revealed that the garden had once belonged to a kind-hearted gardener named Arjun.",
+"The village organised a festival to celebrate the garden's transformation.",
+"Anaya understood that love, patience and kindness could bring even forgotten places back to life."
+]
+},
+
+{
+title:"The Royal Secret",
+author:"Charlotte White",
+category:"HISTORICAL FICTION",
+free:false,
+image:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=900",
+chapters:[
+"Princess Eleanor discovered an old diary inside the royal library.",
+"The diary described a secret that had been protected by generations of rulers.",
+"She asked the royal historian to help her understand the mysterious writings.",
+"An ancient map led them towards a forgotten tower outside the palace.",
+"Inside the tower, they discovered letters written by a former queen.",
+"The letters revealed a hidden friendship between two royal families.",
+"Eleanor realised that the secret could prevent an old conflict from returning.",
+"She decided to reveal the truth during an important royal gathering.",
+"The kingdom finally learned the real story behind its history.",
+"Eleanor helped bring peace between the families and changed the future of her kingdom."
+]
+},
+
+{
+title:"The Mountain Escape",
+author:"Ryan Brooks",
+category:"ADVENTURE",
+free:true,
+image:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900",
+chapters:[
+"Four friends planned a journey to explore a remote mountain valley.",
+"They packed their supplies and began climbing early in the morning.",
+"A sudden change in weather forced them to take an unfamiliar path.",
+"They discovered an old wooden cabin hidden between tall pine trees.",
+"Inside the cabin, they found a notebook left by an explorer many years earlier.",
+"The notebook described a beautiful lake located beyond the northern ridge.",
+"The friends continued their journey despite the difficult terrain.",
+"They reached the lake and discovered a breathtaking landscape.",
+"On their return, they helped another group of travellers who had lost their way.",
+"The journey taught them the importance of teamwork, courage and friendship."
+]
+},
+
+{
+title:"Behind Closed Doors",
+author:"Nathan Grey",
+category:"THRILLER",
+free:false,
+image:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=900",
+chapters:[
+"Journalist Sarah received an anonymous email containing a mysterious photograph.",
+"The photograph showed a building that had officially been closed for years.",
+"Sarah began investigating the building and discovered several missing public records.",
+"A former employee agreed to meet her but refused to reveal his identity.",
+"She found evidence that someone had been hiding important information.",
+"An unexpected visitor searched her office while she was away.",
+"Sarah discovered a hidden recording that connected the building to a larger investigation.",
+"She decided to publish the truth despite the risks.",
+"The story attracted public attention and authorities began a formal investigation.",
+"Sarah realised that asking difficult questions was sometimes the first step towards uncovering the truth."
+]
+},
+
+{
+title:"A Thousand Memories",
+author:"Grace Miller",
+category:"LITERARY FICTION",
+free:true,
+image:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=900",
+chapters:[
+"After many years away, Maya returned to the small village where she had grown up.",
+"Her childhood home looked smaller, but the memories remained just as vivid.",
+"She discovered a box filled with photographs and handwritten notes.",
+"Each photograph reminded her of someone who had influenced her life.",
+"She visited her old school and met a teacher who still remembered her dreams.",
+"A childhood friend invited her to a village gathering.",
+"During the gathering, Maya heard stories about people she had not seen for years.",
+"She realised that even ordinary moments could become precious memories.",
+"Maya decided to restore her childhood home and turn it into a small reading room.",
+"The village welcomed her idea, and Maya finally felt that she had found her way home."
+]
+},
+
+{
+title:"The Enchanted Forest",
+author:"Ella Green",
+category:"FANTASY",
+free:false,
+image:"https://images.unsplash.com/photo-1448375240586-882707db888b?w=900",
+chapters:[
+"A young traveller named Finn entered a forest that appeared on no ordinary map.",
+"The trees seemed to move, and glowing flowers appeared along the path.",
+"Finn met a tiny forest guardian who explained that the forest was losing its magic.",
+"An ancient crystal had disappeared from the heart of the forest.",
+"Finn followed a trail of glowing leaves towards a hidden waterfall.",
+"Behind the waterfall, he discovered a chamber filled with ancient symbols.",
+"The guardian explained that the crystal could only be found by someone who acted without selfishness.",
+"Finn rescued a trapped magical creature and received a clue about the crystal.",
+"He returned the crystal to its original place, restoring the forest's magic.",
+"The forest guardian thanked Finn and opened a path leading safely back home."
+]
+},
+
+{
+title:"The Journey Within",
+author:"Neha Patel",
+category:"INSPIRATIONAL FICTION",
+free:true,
+image:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=900",
+chapters:[
+"Riya felt that her busy life had become a routine without happiness or purpose.",
+"She decided to spend a few minutes every morning enjoying silence and nature.",
+"A conversation with an old friend helped her understand the importance of gratitude.",
+"She started reading books and learning something new every day.",
+"At work, she accepted a mistake instead of hiding it and learned from the experience.",
+"She began helping a young student in her neighbourhood with schoolwork.",
+"Small acts of kindness slowly changed her relationships with people.",
+"Riya learned to balance her professional responsibilities with her personal life.",
+"She discovered that happiness was not about achieving everything but appreciating what she already had.",
+"Riya finally understood that the most meaningful journey was the journey of understanding herself."
+]
+}
+
+];
+
+// CONVERT EACH BOOK INTO 10 READING PAGES
+const books = bookData.map(book => ({
+...book,
+pages: book.chapters.map((text,index) => [
+`Chapter ${index+1}`,
+book.image,
+text
+])
+}));
+
+
+{
+title:"The Silent Garden",
+author:"Mira Shah",
+category:"FICTION",
+free:true,
+image:"https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=900",
+pages:[
+["The Forgotten Garden","https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=900",`In a quiet village surrounded by green hills, there was an old garden that nobody visited anymore. Its beautiful flowers had slowly disappeared beneath wild grass and fallen leaves.
+
+Anaya, a young girl who loved exploring nature, discovered the garden one afternoon. She pushed open its wooden gate and stepped into a world that seemed frozen in time.
+
+She noticed something unusual near an old rose plant. A small wooden box was hidden beneath the soil.`],
+["A Mysterious Letter","https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=900",`Inside the wooden box, Anaya found an envelope covered with dust. Her name was written on it in beautiful handwriting.
+
+She opened the letter carefully. It was written by someone named Arjun, who had once taken care of the garden many years ago.
+
+The letter spoke about a secret that the garden had protected for generations. Anaya became curious and decided to discover the truth.`],
+["The Old Tree","https://images.unsplash.com/photo-1511497584788-876760111969?w=900",`At the centre of the garden stood an enormous tree. Its branches stretched across the sky, and its roots disappeared deep into the ground.
+
+Anaya noticed a small symbol carved into its trunk. It looked exactly like the symbol printed on the letter.
+
+She touched the carving and discovered a tiny wooden door hidden between the roots.`],
+["A Hidden Path","https://images.unsplash.com/photo-1472396961693-142e6e269027?w=900",`Behind the wooden door was a narrow path covered with fallen leaves. Anaya followed it carefully.
+
+The path led her towards a small pond. The water was clear, and colourful butterflies moved around the flowers.
+
+On a stone beside the pond, she discovered another message. It said that the garden would only bloom again when someone truly cared for it.`],
+["The First Seed","https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=900",`Anaya understood that the garden needed love and attention. She returned home and brought a small bag of seeds.
+
+The following morning, she began cleaning the garden. She removed dry branches, watered the plants and planted new flowers.
+
+It was difficult work, but she enjoyed every moment. For the first time in many years, the garden began to look alive again.`],
+["A New Friend","https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=900",`One morning, Anaya heard footsteps behind her. An old man was standing near the entrance.
+
+His name was Mr. Raman. He told Anaya that he had known Arjun many years ago.
+
+He smiled when he saw the garden. He offered to help her and shared stories about the beautiful place it once used to be.`],
+["The Garden Wakes","https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=900",`Weeks passed, and the garden slowly transformed. Roses appeared along the pathway, birds returned to the trees and butterflies filled the air.
+
+People from the village started visiting again. Children played near the pond, while older people`]
+]
+},
+
+{
+title:"Beyond The Stars",
+author:"Rohan Mehta",
+category:"ADVENTURE",
+free:false,
+image:"https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=900",
+pages:[
+["The Night Sky","https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=900",`Aarav loved looking at the night sky. Every evening, he climbed onto the terrace of his house and watched the stars. He dreamed of travelling beyond the Earth and discovering distant worlds.
+
+His friends laughed at his dreams, but Aarav never stopped believing that something extraordinary was waiting beyond the stars.`],
+["The Strange Signal","https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=900",`One evening, Aarav noticed a strange light moving across the sky. It was not like an ordinary star or aircraft.
+
+His small telescope detected a repeating signal. He wrote down the pattern and spent the entire night trying to understand it.
+
+The signal seemed to contain a message from somewhere far away.`],
+["The Secret Laboratory","https://images.unsplash.com/photo-1517976487492-5750f3195933?w=900",`Aarav shared his discovery with his science teacher, Professor Meera.
+
+She was surprised by the signal and invited him to a research laboratory. There, a team of scientists examined his recordings.
+
+After several hours, they discovered that the message contained coordinates of an unknown location in space.`],
+["The Journey Begins","https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=900",`Aarav received an unexpected invitation to join a space research mission.
+
+He could hardly believe his eyes. After months of training, he entered the spacecraft with a team of experienced astronauts.
+
+As the engines started, he remembered all those evenings when he had dreamed of this moment.`],
+["Beyond Earth","https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=900",`Earth slowly became smaller as the spacecraft travelled into space.
+
+Aarav looked through the window and saw the beautiful blue planet floating in darkness.
+
+The experience was more wonderful than he had imagined. But the team still had a mysterious signal to investigate.`],
+["The Unknown Planet","https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=900",`After several days, the spacecraft reached an unusual planet.
+
+Its surface was covered with silver mountains and glowing blue lakes. The atmosphere appeared suitable for exploration.
+
+The astronauts prepared their equipment and carefully stepped outside. Aarav knew that this discovery could change human understanding of the universe.`],
+["A Message from the Past","https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=900",`Inside a mysterious structure, the team discovered an ancient recording device.
+
+The message described a civilisation that had disappeared thousands of years earlier.
+
+It explained how knowledge, cooperation and kindness had helped that civilisation grow. Aarav realised that the discovery was much more important than finding a new planet.`],
+["The Unexpected Problem","https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=900",`Suddenly, the communication system stopped working.
+
+The team could not contact Earth. Their spacecraft had also suffered a technical problem.
+
+Everyone remained calm and began checking the systems. Aarav remembered the instructions from his training and helped identify the source of the problem.`],
+["Finding the Way Home","https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=900",`Working together, the astronauts repaired the communication system.
+
+They transmitted the ancient message to Earth and received instructions for their return journey.
+
+Aarav looked one last time at the mysterious planet. He knew that he would never forget this extraordinary adventure.`],
+["A New Dream","https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=900",`When Aarav returned home, people celebrated the successful mission.
+
+His discovery inspired students around the world to study science and explore space.
+
+He continued his research and began preparing for another journey.
+
+He had discovered that the universe was full of mysteries, and every answer created a new question.
+
+THE END.`]
+]
+},
+
+{
+title:"The Art Of Living",
+author:"Neha Patel",
+category:"LIFESTYLE",
+free:true,
+image:"https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=900",
+pages:[
+["The Busy Morning","https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=900",`Every morning, Riya woke up with a long list of things to do. She rushed through breakfast, checked her phone and hurried towards work.
+
+Although she was always busy, she often felt that something was missing from her life.
+
+One day, she decided to make a small change. Instead of rushing, she would spend ten quiet minutes enjoying her morning.`],
+["The First Cup of Tea","https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=900",`Riya prepared a cup of tea and sat beside her window.
+
+She noticed the sunlight entering the room, the birds singing outside and the gentle breeze moving the curtains.
+
+These simple things had always been around her, but she had never paid attention to them.
+
+She realised that happiness sometimes begins when we slow down.`],
+["Learning to Listen","https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=900",`At work, Riya often listened only to reply. She rarely gave people enough time to explain their thoughts.
+
+She decided to change that habit.
+
+During conversations, she began listening carefully and asking thoughtful questions.
+
+Her relationships slowly improved, and people felt more comfortable sharing their ideas with her.`],
+["A Walk in Nature","https://images.unsplash.com/photo-1472396961693-142e6e269027?w=900",`Every evening, Riya started taking a walk in a nearby park.
+
+She left her phone at home and enjoyed the natural surroundings.
+
+The trees, flowers and open sky helped her feel peaceful.
+
+She discovered that a simple walk could refresh her mind after a stressful day.`],
+["The Power of Reading","https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=900",`Riya had always wanted to read more books, but she never found enough time.
+
+She began with just fifteen minutes every night.
+
+Slowly, reading became her favourite part of the day.
+
+Books introduced her to new ideas, different cultures and inspiring people. She understood that learning never really ends.`],
+["Making Time for Family","https://images.unsplash.com/photo-1511895426328-dc8714191300?w=900",`Riya noticed that her family often spent time together while looking at separate screens.
+
+She suggested having dinner without mobile phones.
+
+At first, everyone found it unusual. Soon, however, they began sharing stories, laughing and discussing their day.
+
+The small habit brought the family closer.`],
+["Accepting Mistakes","https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900",`One afternoon, Riya made an important mistake at work.
+
+She felt disappointed and worried about what others would think.
+
+Instead of hiding it, she accepted responsibility and worked to correct it.
+
+She learned that mistakes are not the end of progress. They can become valuable lessons when we face them honestly.`],
+["The Joy of Giving","https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=900",`Riya began helping a young student in her neighbourhood with schoolwork.
+
+She discovered how satisfying it was to share knowledge with someone else.
+
+The student became more confident, and Riya found a new sense of purpose.
+
+Giving time and kindness did not make her life smaller. It made her world richer.`],
+["Finding Balance","https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=900",`Life was still busy, but Riya had learned to create small moments of peace.
+
+She planned her day carefully, took breaks and made time for the people she loved.
+
+She understood that balance did not mean having a perfect schedule.
+
+It meant making space for the things that truly mattered.`],
+["A Better Everyday","https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=900",`Months passed, and Riya felt happier and more confident.
+
+Her life had not changed through one extraordinary event. It had changed through small habits repeated every day.
+
+She learned to appreciate ordinary moments, care for others and continue discovering new things.
+
+A beautiful life is not always about doing more. Sometimes it is about noticing more.
+
+THE END.`]
+]
+}
+];
+
+// STORAGE
+function getUsers(){
+return JSON.parse(localStorage.getItem("chapterUsers")||"[]");
+}
+
+// AUTH FORM SWITCH
+function showForm(id,button){
+document.querySelectorAll(".auth-form").forEach(f=>f.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+document.getElementById("authMsg").innerText="";
+}
+
+// REGISTER
+function registerUser(e){
+e.preventDefault();
+
+let name=document.getElementById("regName").value.trim();
+let email=document.getElementById("regEmail").value.trim().toLowerCase();
+let password=document.getElementById("regPass").value;
+
+let users=getUsers();
+
+if(users.find(u=>u.email===email)){
+document.getElementById("authMsg").innerText="Account already exists. Please login.";
+return;
+}
+
+users.push({name,email,password});
+localStorage.setItem("chapterUsers",JSON.stringify(users));
+
+document.getElementById("authMsg").innerText="Account created successfully! Now login.";
+document.getElementById("register").reset();
+}
+
+// LOGIN
+function loginUser(e){
+e.preventDefault();
+
+let email=document.getElementById("loginEmail").value.trim().toLowerCase();
+let password=document.getElementById("loginPass").value;
+
+let user=getUsers().find(u=>u.email===email&&u.password===password);
+
+if(!user){
+document.getElementById("authMsg").innerText="Invalid email or password.";
+return;
+}
+
+currentUser=user;
+localStorage.setItem("chapterCurrentUser",email);
+openDashboard();
+}
+
+// DASHBOARD
+let currentUser=null;
+let isSubscribed=false;
+
+function openDashboard(){
+document.getElementById("auth").classList.add("hidden");
+document.getElementById("reader").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+document.getElementById("userName").innerText=currentUser.name;
+renderBooks();
+}
+
+function logout(){
+localStorage.removeItem("chapterCurrentUser");
+currentUser=null;
+isSubscribed=false;
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("reader").classList.add("hidden");
+document.getElementById("auth").classList.remove("hidden");
+}
+
+// BOOK DISPLAY
+function renderBooks(){
+
+let grid=document.getElementById("bookGrid");
+grid.innerHTML="";
+
+books.forEach((book,index)=>{
+
+let card=document.createElement("div");
+card.className="book";
+
+card.innerHTML=`
+<div class="cover" style="background-image:linear-gradient(transparent,#17251fbb),url('${book.image}')">
+<small>${book.category}</small>
+<h3>${book.title}</h3>
+<small>CHAPTER & CO.</small>
+</div>
+<h4>${book.title}</h4>
+<p>By ${book.author}</p>
+<span class="tag">${book.free?"FREE":"MEMBERS ONLY"}</span>
+<br>
+<button onclick="readBook(${index})">Read Book ↗</button>
+`;
+
+grid.appendChild(card);
+});
+}
+
+// BOOK READER
+let currentBook=null;
+let currentPage=0;
+
+function readBook(index){
+
+let book=books[index];
+
+if(!book.free&&!isSubscribed){
+alert("This book is available for members only. Please subscribe first.");
+document.getElementById("membership").scrollIntoView({behavior:"smooth"});
+return;
+}
+
+currentBook=book;
+currentPage=0;
+showReadingPage();
+}
+
+function showReadingPage(){
+
+let page=currentBook.pages[currentPage];
+
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("reader").classList.remove("hidden");
+
+document.getElementById("readTitle").innerText=currentBook.title;
+document.getElementById("readAuthor").innerText="Written by "+currentBook.author;
+document.getElementById("readCategory").innerText=page[0];
+
+document.getElementById("readText").innerHTML=`
+<img class="page-image" src="${page[1]}" alt="${page[0]}"
+onerror="this.src='https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=900'">
+
+<div class="page-text"></div>
+
+<div class="page-progress">
+<div class="page-progress-bar" style="width:${((currentPage+1)/currentBook.pages.length)*100}%"></div>
+</div>
+
+<div class="page-controls">
+<button class="btn" onclick="previousPage()" ${currentPage===0?"disabled":""}>← Previous</button>
+
+<span class="page-number">Page ${currentPage+1} of ${currentBook.pages.length}</span>
+
+<button class="btn" onclick="nextPage()">
+${currentPage===currentBook.pages.length-1?"Finish Reading":"Next Page →"}
+</button>
+</div>
+`;
+
+document.querySelector(".page-text").innerText=page[2];
+window.scrollTo(0,0);
+}
+
+// NEXT PAGE
+function nextPage(){
+if(currentPage<currentBook.pages.length-1){
+currentPage++;
+showReadingPage();
+}else{
+alert("Congratulations! You completed this book.");
+goBack();
+}
+}
+
+// PREVIOUS PAGE
+function previousPage(){
+if(currentPage>0){
+currentPage--;
+showReadingPage();
+}
+}
+
+// BACK TO LIBRARY
+function goBack(){
+document.getElementById("reader").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+window.scrollTo(0,0);
+}
+
+// DEMO SUBSCRIPTION
+function subscribe(){
+isSubscribed=true;
+document.getElementById("subMsg").innerText="Congratulations! Your demo membership is now active.";
+renderBooks();
+}
+
+// RESTORE LOGIN
+window.addEventListener("load",()=>{
+let email=localStorage.getItem("chapterCurrentUser");
+if(email){
+let user=getUsers().find(u=>u.email===email);
+if(user){
+currentUser=user;
+openDashboard();
+}
+}
+});
+
+</script>
+</body>
+</html>
