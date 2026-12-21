@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset Password</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #10172a, #263c70, #7355a5);
+            padding: 20px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 430px;
+            background: white;
+            border-radius: 22px;
+            padding: 35px;
+            box-shadow: 0 20px 60px #0005;
+        }
+
+        .logo {
+            width: 75px;
+            height: 75px;
+            background: #eee9ff;
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            margin: 0 auto 22px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #202942;
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #8a91a3;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #343c52;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .input-box {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #dfe3ed;
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+            transition: .3s;
+        }
+
+        input:focus {
+            border-color: #7658d5;
+            box-shadow: 0 0 0 3px #7658d520;
+        }
+
+        .main-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #6550cf, #9671e8);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .main-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 15px #7658d550;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #7658d5;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        .message {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 13px;
+            color: #29966a;
+        }
+
+        .otp {
+            display: flex;
+            gap: 9px;
+            margin-bottom: 22px;
+        }
+
+        .otp input {
+            width: 25%;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .password-wrap {
+            position: relative;
+        }
+
+        .password-wrap input {
+            padding-right: 55px;
+        }
+
+        .toggle {
+            position: absolute;
+            right: 12px;
+            top: 14px;
+            cursor: pointer;
+            color: #7658d5;
+            font-size: 13px;
+        }
+
+        @media(max-width:450px) {
+            .card {
+                padding: 25px 20px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+
+        <div class="logo">🔐</div>
+
+        <!-- STEP 1 -->
+
+        <div class="step active" id="step1">
+
+            <h2>Forgot Password?</h2>
+
+            <p class="subtitle">
+                Don't worry! Enter your registered email address.
+                We'll help you reset your password.
+            </p>
+
+            <div class="input-box">
+                <label>Email Address</label>
+                <input type="email" id="email" placeholder="example@gmail.com">
+            </div>
+
+            <button class="main-btn" onclick="sendOTP()">
+                Continue →
+            </button>
+
+        </div>
+
+        <!-- STEP 2 -->
+
+        <div class="step" id="step2">
+
+            <h2>Verify OTP</h2>
+
+            <p class="subtitle">
+                Enter the 6-digit verification code.
+            </p>
+
+            <div class="otp">
+                <input maxlength="1" class="otpbox">
+                <input maxlength="1" class="otpbox">
+                <input maxlength="1" class="otpbox">
+                <input maxlength="1" class="otpbox">
+                <input maxlength="1" class="otpbox">
+                <input maxlength="1" class="otpbox">
+            </div>
+
+            <button class="main-btn" onclick="verifyOTP()">
+                Verify Code
+            </button>
+
+            <p class="message" id="otpMessage"></p>
+
+        </div>
+
+        <!-- STEP 3 -->
+
+        <div class="step" id="step3">
+
+            <h2>Create Password</h2>
+
+            <p class="subtitle">
+                Your new password must be different from previous passwords.
+            </p>
+
+            <div class="input-box">
+                <label>New Password</label>
+                <div class="password-wrap">
+                    <input type="password" id="password" placeholder="Enter new password">
+                    <span class="toggle" onclick="togglePassword('password',this)">Show</span>
+                </div>
+            </div>
+
+            <div class="input-box">
+                <label>Confirm Password</label>
+                <div class="password-wrap">
+                    <input type="password" id="confirm" placeholder="Confirm new password">
+                    <span class="toggle" onclick="togglePassword('confirm',this)">Show</span>
+                </div>
+            </div>
+
+            <button class="main-btn" onclick="resetPassword()">
+                Reset Password
+            </button>
+
+        </div>
+
+        <!-- STEP 4 -->
+
+        <div class="step" id="step4">
+
+            <div class="logo">✅</div>
+
+            <h2>Password Reset!</h2>
+
+            <p class="subtitle">
+                Your demo password reset process is complete.
+            </p>
+
+            <a href="login.html" class="main-btn" style="display:block;text-align:center;text-decoration:none">
+                Go To Login
+            </a>
+
+        </div>
+
+        <a href="login.html" class="back" id="backLink">
+            ← Back to Login
+        </a>
+
+    </div>
+
+    <script>
+
+        let demoOTP = "";
+
+        function showStep(n) {
+
+            document.querySelectorAll(".step").forEach(s => {
+                s.classList.remove("active");
+            });
+
+            document.getElementById("step" + n).classList.add("active");
+
+            document.getElementById("backLink").style.display =
+                n === 4 ? "none" : "block";
+
+        }
+
+        function sendOTP() {
+
+            let email = document.getElementById("email").value.trim();
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                alert("Please enter a valid email address.");
+                return;
+            }
+
+            // Frontend demonstration only
+            demoOTP = String(Math.floor(100000 + Math.random() * 900000));
+
+            alert("DEMO OTP: " + demoOTP);
+
+            showStep(2);
+
+        }
+
+        const otpBoxes = document.querySelectorAll(".otpbox");
+
+        otpBoxes.forEach((box, i) => {
+
+            box.addEventListener("input", () => {
+                box.value = box.value.replace(/\D/g, "").slice(0, 1);
+
+                if (box.value && i < 5) {
+                    otpBoxes[i + 1].focus();
+                }
+            });
+
+            box.addEventListener("keydown", e => {
+                if (e.key === "Backspace" && !box.value && i > 0) {
+                    otpBoxes[i - 1].focus();
+                }
+            });
+
+        });
+
+        function verifyOTP() {
+
+            let entered = Array.from(otpBoxes)
+                .map(x => x.value).join("");
+
+            if (entered === demoOTP && demoOTP !== "") {
+                showStep(3);
+            } else {
+                document.getElementById("otpMessage").innerText =
+                    "Incorrect OTP. Please try again.";
+            }
+
+        }
+
+        function togglePassword(id, element) {
+
+            let input = document.getElementById(id);
+
+            if (input.type === "password") {
+                input.type = "text";
+                element.innerText = "Hide";
+            } else {
+                input.type = "password";
+                element.innerText = "Show";
+            }
+
+        }
+
+        function resetPassword() {
+
+            let p = document.getElementById("password").value;
+            let c = document.getElementById("confirm").value;
+
+            if (p.length < 8) {
+                alert("Password must contain at least 8 characters.");
+                return;
+            }
+
+            if (p !== c) {
+                alert("Passwords do not match!");
+                return;
+            }
+
+            showStep(4);
+
+        }
+
+    </script>
+
+</body>
+
+</html>
