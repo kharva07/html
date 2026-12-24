@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gujarati Rasoi</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fff8ef;
+            color: #38251c;
+        }
+
+        header {
+            background: #a83218;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        header h1 {
+            font-size: 38px;
+            font-family: Georgia, serif;
+        }
+
+        nav {
+            background: #63220f;
+            padding: 15px;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        nav button {
+            background: none;
+            color: white;
+            border: none;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 8px 12px;
+        }
+
+        nav button:hover {
+            background: #a83218;
+            border-radius: 5px;
+        }
+
+        .hero {
+            height: 330px;
+            background: linear-gradient(#0007, #0007),
+                url("https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=1400");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h2 {
+            font-size: 42px;
+        }
+
+        .hero p {
+            font-size: 19px;
+            margin: 12px;
+        }
+
+        .container {
+            padding: 30px 6%;
+        }
+
+        h2.title {
+            color: #a83218;
+            margin-bottom: 22px;
+            font-size: 28px;
+        }
+
+        .search {
+            text-align: center;
+            margin: 25px;
+        }
+
+        .search input {
+            width: 70%;
+            padding: 14px;
+            border: 1px solid #ccc;
+            border-radius: 25px;
+            font-size: 16px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px #0002;
+            text-align: center;
+            padding-bottom: 18px;
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card h3 {
+            color: #a83218;
+            margin: 12px;
+        }
+
+        .card p {
+            margin: 5px;
+        }
+
+        .btn {
+            background: #a83218;
+            color: white;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 15px;
+        }
+
+        .btn:hover {
+            background: #68200d;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .banner {
+            background: #f3e1ca;
+            text-align: center;
+            padding: 35px;
+        }
+
+        .banner h2 {
+            color: #a83218;
+            font-size: 34px;
+        }
+
+        .recipe-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 25px;
+        }
+
+        .recipe-detail img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .panel {
+            background: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px #0002;
+        }
+
+        .panel h3 {
+            color: #a83218;
+            margin-bottom: 15px;
+        }
+
+        .panel li {
+            margin: 10px 0 10px 20px;
+            line-height: 1.5;
+        }
+
+        footer {
+            background: #63220f;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 35px;
+        }
+
+        .about-box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            line-height: 2;
+        }
+
+        @media(max-width:650px) {
+            .recipe-detail {
+                grid-template-columns: 1fr;
+            }
+
+            .search input {
+                width: 95%;
+            }
+
+            .hero h2 {
+                font-size: 28px;
+            }
+
+            nav button {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Gujarati Rasoi</h1>
+        <p>ગુજરાતી સ્વાદનો ખજાનો</p>
+    </header>
+
+    <nav>
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="showPage('breakfast')">Breakfast</button>
+        <button onclick="showPage('sabji')">Sabji</button>
+        <button onclick="showPage('dal')">Dal & Kadhi</button>
+        <button onclick="showPage('farsan')">Farshan</button>
+        <button onclick="showPage('sweets')">Sweets</button>
+        <button onclick="showPage('about')">About</button>
+        <button onclick="showPage('contact')">Contact</button>
+    </nav>
+
+    <!-- HOME PAGE -->
+
+    <section id="home" class="page active">
+
+        <div class="hero">
+            <div>
+                <h2>Welcome to Gujarati Rasoi</h2>
+                <p>Discover Traditional Gujarati Food</p>
+                <button class="btn" onclick="showPage('breakfast')">
+                    Explore Recipes
+                </button>
+            </div>
+        </div>
+
+        <div class="container">
+
+            <h2 class="title">Our Categories / અમારી વાનગીઓ</h2>
+
+            <div class="cards">
+
+                <div class="card">
+                    <img
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcZQLw96lTv7GJDUgo5bAQQCuxNAGeJNoRQsZj9AhVjdxHyMhKpfQELqY&s=10">
+                    <h3>Breakfast / નાસ્તો</h3>
+                    <button class="btn" onclick="showPage('breakfast')">Explore</button>
+                </div>
+
+                <div class="card">
+                    <img
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDCzosu2YkD_o7-fUdkWp0qrIVUjuMWHSegBuaGrsf92dal-ukvcKJuVJs&s=10">
+                    <h3>Sabji / શાક</h3>
+                    <button class="btn" onclick="showPage('sabji')">Explore</button>
+                </div>
+
+                <div class="card">
+                    <img
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYvNwEhH-f93IUL34LJwMIv0R_xkfJv88fD0FNnxb-ZdrvMshmaZ7M4uvv&s=10">
+                    <h3> Kadhi / કઢી</h3>
+                    <button class="btn" onclick="showPage('dal')">Explore</button>
+                </div>
+
+                <div class="card">
+                    <img
+                        src="https://5.imimg.com/data5/SELLER/Default/2024/2/392751859/DT/FS/MX/113589848/special-farsan-image-1-jpg.jpg">
+                    <h3>Farshan / ફરસાણ</h3>
+                    <button class="btn" onclick="showPage('farsan')">Explore</button>
+                </div>
+
+                <div class="card">
+                    <img
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtiNlibrBiTMaTA3ZBKEBM_4faMjush_6V2gP5UjFiIFQEcAmTA8Q3lcE&s=10">
+                    <h3>Sweets / મીઠાઈ</h3>
+                    <button class="btn" onclick="showPage('sweets')">Explore</button>
+                </div>
+
+            </div>
+
+            <h2 class="title" style="margin-top:40px">
+                Popular Recipes / લોકપ્રિય વાનગીઓ
+            </h2>
+
+            <div class="search">
+                <input type="text" id="search" placeholder="Search Recipe / રેસીપી શોધો..." oninput="searchRecipe()">
+            </div>
+
+            <div class="cards" id="popularRecipes"></div>
+
+        </div>
+    </section>
+
+    <!-- CATEGORY PAGES -->
+
+    <section id="breakfast" class="page">
+        <div class="banner">
+            <h2>Breakfast / નાસ્તો</h2>
+            <p>Gujarati Traditional Breakfast</p>
+        </div>
+        <div class="container">
+            <div class="cards" id="breakfastList"></div>
+        </div>
+    </section>
+
+    <section id="sabji" class="page">
+        <div class="banner">
+            <h2>Gujarati Sabji / ગુજરાતી શાક</h2>
+        </div>
+        <div class="container">
+            <div class="cards" id="sabjiList"></div>
+        </div>
+    </section>
+
+    <section id="dal" class="page">
+        <div class="banner">
+            <h2>Dal & Kadhi / દાળ અને કઢી</h2>
+        </div>
+        <div class="container">
+            <div class="cards" id="dalList"></div>
+        </div>
+    </section>
+
+    <section id="farsan" class="page">
+        <div class="banner">
+            <h2>Farshan / ગુજરાતી ફરસાણ</h2>
+        </div>
+        <div class="container">
+            <div class="cards" id="farsanList"></div>
+
+        </div>
+
+    </section>
+
+    <section id="sweets" class="page">
+        <div class="banner">
+            <h2>Gujarati Sweets / ગુજરાતી મીઠાઈ</h2>
+        </div>
+        <div class="container">
+            <div class="cards" id="sweetsList"></div>
+        </div>
+    </section>
+
+    <!-- RECIPE DETAIL PAGE -->
+
+    <section id="details" class="page">
+
+        <div class="banner">
+            <h2 id="detailName">Recipe Details</h2>
+            <p id="detailGujarati"></p>
+        </div>
+
+        <div class="container">
+
+            <div class="recipe-detail">
+
+                <div>
+                    <img id="detailImage" src="" alt="Recipe">
+                    <p id="detailDescription" style="margin-top:15px"></p>
+                </div>
+
+                <div>
+
+                    <div class="panel">
+                        <h3>Ingredients / સામગ્રી</h3>
+                        <ul id="ingredients"></ul>
+                    </div>
+
+                    <div class="panel">
+                        <h3>Preparation / બનાવવાની રીત</h3>
+                        <ol id="steps"></ol>
+                    </div>
+
+                </div>
+            </div>
+
+            <button class="btn" onclick="goBack()">← Back</button>
+            <button class="btn" onclick="showPage('home')">Home</button>
+
+        </div>
+    </section>
+
+    <!-- ABOUT PAGE -->
+
+    <section id="about" class="page">
+        <div class="banner">
+            <h2>About Gujarati Rasoi</h2>
+        </div>
+
+        <div class="container">
+            <div class="about-box">
+                <h2>Welcome to Gujarati Rasoi</h2>
+
+                <p>
+                    Gujarati Rasoi is a website for Gujarati food lovers.
+                    Here you can find different traditional Gujarati recipes.
+                </p>
+
+                <p>
+                    ગુજરાતી રસોઈમાં તમને નાસ્તો, શાક, દાળ, કઢી,
+                    ફરસાણ અને મીઠાઈની અલગ અલગ વાનગીઓ મળશે.
+                    દરેક રેસીપીમાં સામગ્રી અને બનાવવાની રીત આપવામાં આવી છે.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT PAGE -->
+
+    <section id="contact" class="page">
+        <div class="banner">
+            <h2>Contact Us</h2>
+        </div>
+
+        <div class="container">
+            <div class="panel">
+                <h3>Send Your Message</h3>
+
+                <form onsubmit="event.preventDefault();alert('Thank you for your message!');">
+                    <p>Your Name</p>
+                    <input required style="padding:12px;width:100%;margin:10px 0" placeholder="Enter your name">
+
+                    <p>Email</p>
+                    <input type="email" required style="padding:12px;width:100%;margin:10px 0"
+                        placeholder="Enter your email">
+
+                    <p>Message</p>
+                    <textarea required style="padding:12px;width:100%;margin:10px 0" rows="5"
+                        placeholder="Enter text"></textarea>
+
+                    <button class="btn">Submit</button>
+                </form>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Gujarati Rasoi</p>
+        <p>Made with Love for Gujarati Food Lovers</p>
+    </footer>
+
+    <script>
+
+        // RECIPE DATABASE
+
+        const recipes = [
+
+            {
+                id: 1, category: "breakfast",
+                name: "Methi Thepla", gu: "મેથીના થેપલા",
+                img: "https://www.masalakorb.com/wp-content/uploads/2020/09/Gujarati-Methi-Thepla-Recipe-V1.jpg",
+                time: "30 Minutes",
+                desc: "ગુજરાતી ઘરોમાં બનતો સ્વાદિષ્ટ મેથીનો નાસ્તો.",
+                ingredients: ["2 કપ ઘઉંનો લોટ", "1 કપ મેથી", "2 ચમચી દહીં", "હળદર", "લાલ મરચું", "મીઠું", "તેલ"],
+                steps: ["લોટમાં મેથી અને બધા મસાલા ઉમેરો.", "દહીં અને પાણીથી નરમ લોટ બાંધો.", "લુવા બનાવી થેપલા વણો.", "ગરમ તવા પર તેલ લગાવી બંને બાજુ શેકો."]
+            },
+
+            {
+                id: 2, category: "breakfast",
+                name: "Handvo", gu: "ગુજરાતી હાંડવો",
+                img: "https://cdn.tarladalal.com/media/recipe/mainphoto/2024/12/26/Mixed_Vegetable_Handvo.webp",
+                time: "45 Minutes",
+                desc: "દાળ અને ચોખાથી બનતો સ્વાદિષ્ટ હાંડવો.",
+                ingredients: ["1 કપ ચોખા", "અડધો કપ મિશ્ર દાળ", "દૂધી", "દહીં", "આદુ મરચાં", "મીઠું"],
+                steps: ["ચોખા અને દાળ પલાળી પીસો.", "દહીં અને મસાલા ઉમેરો.", "દૂધી મિક્સ કરો.", "તવામાં ઢાંકીને ધીમા તાપે બંને બાજુ શેકો."]
+            },
+
+            {
+                id: 3, category: "breakfast",
+                name: "Poha", gu: "ગુજરાતી પૌંઆ",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4e5sPtIToGbuaar8jAcR8mD7PhC2edH7bMWTT4lncuPZjAm--jzoUV9g&s=10",
+                time: "20 Minutes",
+                desc: "ઝટપટ બનતો હળવો નાસ્તો.",
+                ingredients: ["2 કપ પૌંઆ", "ડુંગળી", "લીલું મરચું", "રાઈ", "હળદર", "મીઠું", "લીંબુ"],
+                steps: ["પૌંઆ ધોઈ નિતારી લો.", "તેલમાં રાઈ અને ડુંગળી સાંતળો.", "મસાલા અને પૌંઆ ઉમેરો.", "લીંબુ નાખી ગરમ પીરસો."]
+            },
+
+            {
+                id: 4, category: "sabji",
+                name: "Sev Tameta", gu: "સેવ ટામેટાનું શાક",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhUWI0ysM9P85MTQXfa6FgqVD93-rWs_pIxCr617l2PZm0YoZefTllf2tH&s=10",
+                time: "25 Minutes",
+                desc: "ખાટું મીઠું કાઠિયાવાડી સેવ ટામેટાનું શાક.",
+                ingredients: ["3 ટામેટાં", "1 કપ સેવ", "આદુ મરચાં", "હળદર", "લાલ મરચું", "મીઠું"],
+                steps: ["ટામેટાં સમારી લો.", "તેલમાં રાઈ અને જીરું નાખો.", "ટામેટાં અને મસાલા ઉમેરો.", "પાણી ઉમેરી ઉકાળો અને છેલ્લે સેવ નાખો."]
+            },
+
+            {
+                id: 5, category: "sabji",
+                name: "Undhiyu", gu: "ગુજરાતી ઊંધિયું",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdo2sOdSBeH1RVHzOQ37pguENJE7AJuiRVcaJUwv0IxuUjePiEBHTFosA0&s=10",
+                time: "60 Minutes",
+                desc: "શિયાળાની ખાસ પરંપરાગત ગુજરાતી વાનગી.",
+                ingredients: ["રીંગણ", "બટેટા", "શક્કરિયા", "તુવેરના દાણા", "મેથીના મુઠિયા", "મસાલા"],
+                steps: ["શાક સમારી લો.", "મસાલો તૈયાર કરો.", "શાકમાં મસાલો મિક્સ કરો.", "ધીમા તાપે ઢાંકીને બાફો.", "મુઠિયા ઉમેરી પીરસો."]
+            },
+
+            {
+                id: 6, category: "sabji",
+                name: "Ringan Bateta", gu: "રીંગણ બટેટાનું શાક",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToHtrOvYSwD5kNEQX9jaX4MQZCUMGIciMN72RPPkWWG-kop2GSbFM3Nu4&s=10",
+                time: "30 Minutes",
+                desc: "ઘરેલું સ્વાદિષ્ટ શાક.",
+                ingredients: ["2 રીંગણ", "2 બટેટા", "1 ટામેટું", "હળદર", "મરચું", "મીઠું"],
+                steps: ["શાક સમારી લો.", "વઘાર કરો.", "બટેટા અને રીંગણ ઉમેરો.", "મસાલા નાખી બાફો."]
+            },
+
+            {
+                id: 7, category: "dal",
+                name: "Gujarati Dal", gu: "ગુજરાતી દાળ",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDNZAmskK7Dn8PD2lAP-sfoGxhMsu4xiRp0BCzzi7uKjBgO1IKNDhApMw&s=10",
+                time: "35 Minutes",
+                desc: "ખાટી મીઠી ગુજરાતી દાળ.",
+                ingredients: ["1 કપ તુવેર દાળ", "ટામેટું", "ગોળ", "લીંબુ", "રાઈ", "જીરું", "મીઠું"],
+                steps: ["દાળ બાફો.", "દાળમાં પાણી અને મસાલા ઉમેરો.", "ગોળ અને ટામેટાં ઉમેરો.", "વઘાર કરી થોડીવાર ઉકાળો."]
+            },
+
+            {
+                id: 8, category: "dal",
+                name: "Gujarati Kadhi", gu: "ગુજરાતી કઢી",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzZuUNbAxiMQNQTSyXPsQh3y_vgFZmGKILsJejLMsHFg&s=10",
+                time: "25 Minutes",
+                desc: "દહીં અને ચણાના લોટની ગુજરાતી કઢી.",
+                ingredients: ["1 કપ દહીં", "2 ચમચી ચણાનો લોટ", "પાણી", "ગોળ", "આદુ મરચાં", "મીઠું"],
+                steps: ["દહીં અને ચણાનો લોટ મિક્સ કરો.", "પાણી અને મસાલા ઉમેરો.", "ધીમે તાપે ઉકાળો.", "વઘાર કરી પીરસો."]
+            },
+
+            {
+                id: 9, category: "dal",
+                name: "Khichdi", gu: "ગુજરાતી ખીચડી",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUTmWdwC9WxWGw5mhQZCrRh3hQNSWLBndKKKkrq1uqUT5vVKNzEvK_a1Ye&s=10",
+                time: "25 Minutes",
+                desc: "દાળ અને ચોખાની પૌષ્ટિક વાનગી.",
+                ingredients: ["અડધો કપ ચોખા", "અડધો કપ મગદાળ", "હળદર", "મીઠું", "ઘી"],
+                steps: ["દાળ અને ચોખા ધોઈ લો.", "કૂકરમાં બધી સામગ્રી ઉમેરો.", "પાણી ઉમેરી બાફો.", "ઘી સાથે પીરસો."]
+            },
+
+            {
+                id: 10, category: "farsan",
+                name: "Khaman Dhokla", gu: "ખમણ ઢોકળા",
+                img: "https://www.vegrecipesofindia.com/wp-content/uploads/2021/01/khaman-recipe-2.jpg",
+                time: "30 Minutes",
+                desc: "નરમ અને સ્વાદિષ્ટ ગુજરાતી ખમણ.",
+                ingredients: ["1 કપ ચણાનો લોટ", "ઈનો", "લીંબુ", "ખાંડ", "મીઠું", "રાઈ"],
+                steps: ["ચણાના લોટમાં પાણી અને મસાલા મિક્સ કરો.", "છેલ્લે ઈનો ઉમેરો.", "15 મિનિટ વરાળમાં બાફો.", "વઘાર કરીને પીરસો."]
+            },
+
+            {
+                id: 11, category: "farsan",
+                name: "Khandvi", gu: "ખાંડવી",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAV2HcAnh0gmh9buzLhZPpEtG8rf08HT-Sy1nHXuVth_NGHZh92JD15ys&s=10",
+                time: "35 Minutes",
+                desc: "ગુજરાતી નરમ અને સ્વાદિષ્ટ ખાંડવી.",
+                ingredients: ["અડધો કપ ચણાનો લોટ", "દહીં", "પાણી", "હળદર", "મીઠું", "તલ"],
+                steps: ["ચણાનો લોટ અને દહીં મિક્સ કરો.", "ધીમે તાપે સતત હલાવી પકાવો.", "પાતળું થાળીમાં ફેલાવો.", "પટ્ટી કાપી રોલ બનાવો અને વઘાર કરો."]
+            },
+
+            {
+                id: 12, category: "farsan",
+                name: "Fafda", gu: "ફાફડા",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpldqX0v7CH0KkBur7BtuwBJiu5u2KkNHgyI4VqPKOM2kQcJ6zM7-rwW0&s=10",
+                time: "40 Minutes",
+                desc: "કરકરા ગુજરાતી ફાફડા.",
+                ingredients: ["2 કપ ચણાનો લોટ", "અજમો", "હિંગ", "મીઠું", "તેલ"],
+                steps: ["લોટમાં મસાલા મિક્સ કરો.", "કઠણ લોટ બાંધો.", "લાંબા ફાફડા બનાવો.", "ગરમ તેલમાં તળો."]
+            },
+
+            {
+                id: 13, category: "sweets",
+                name: "Shrikhand", gu: "શ્રીખંડ",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0kOLpvLjSAm19BvbOmUg8b4kDeXVq3MzNqJhuSxQVRg&s=10",
+                time: "20 Minutes",
+                desc: "ક્રીમી અને સ્વાદિષ્ટ ગુજરાતી મીઠાઈ.",
+                ingredients: ["2 કપ ઘટ્ટ દહીં", "ખાંડ", "એલચી", "કેસર", "બદામ"],
+                steps: ["દહીંનું પાણી નિતારી લો.", "દહીંમાં ખાંડ મિક્સ કરો.", "એલચી અને કેસર ઉમેરો.", "બદામથી સજાવી ઠંડું પીરસો."]
+            },
+
+            {
+                id: 14, category: "sweets",
+                name: "Mohanthal", gu: "મોહનથાળ",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSw2h4XdiQ3sRGGGg3MiOLF22DvnvrNjRCZ1VR_gR86anU7mCGY_aZ73R0&s=10",
+                time: "50 Minutes",
+                desc: "પરંપરાગત ગુજરાતી મીઠાઈ.",
+                ingredients: ["2 કપ ચણાનો લોટ", "ઘી", "ખાંડ", "દૂધ", "એલચી", "બદામ"],
+                steps: ["લોટમાં ઘી અને દૂધ મિક્સ કરો.", "ઘીમાં ધીમે શેકો.", "ખાંડની ચાસણી બનાવો.", "બંને મિક્સ કરીને થાળીમાં પાથરો."]
+            },
+
+            {
+                id: 15, category: "sweets",
+                name: "Basundi", gu: "બાસુંદી",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8mbv014hbwVJ82zbFXRoqDwZ8a8jdbikby1DA9Getcg&s=10",
+                time: "60 Minutes",
+                desc: "દૂધમાંથી બનતી પરંપરાગત મીઠાઈ.",
+                ingredients: ["1 લીટર દૂધ", "ખાંડ", "એલચી", "કેસર", "બદામ"],
+                steps: ["દૂધ ઉકાળો.", "ધીમા તાપે ઘટ્ટ કરો.", "ખાંડ અને એલચી ઉમેરો.", "બદામ નાખી ઠંડું પીરસો."]
+            }
+
+        ];
+
+        // SHOW DIFFERENT PAGES
+
+        function showPage(page) {
+
+            document.querySelectorAll(".page").forEach(p => {
+                p.classList.remove("active");
+            });
+
+            document.getElementById(page).classList.add("active");
+
+            window.scrollTo(0, 0);
+        }
+
+        // DISPLAY RECIPE CARDS
+
+        function createCard(r) {
+
+            return `
+    <div class="card">
+        <img src="${r.img}" alt="${r.name}">
+        <h3>${r.name}</h3>
+        <p>${r.gu}</p>
+        <p>${r.time}</p>
+        <button class="btn" onclick="openRecipe(${r.id})">
+            View Recipe
+        </button>
+    </div>
+    `;
+        }
+
+        // LOAD CATEGORY RECIPES
+
+        function loadRecipes() {
+
+            const categories = {
+                breakfast: "breakfastList",
+                sabji: "sabjiList",
+                dal: "dalList",
+                farsan: "farsanList",
+                sweets: "sweetsList"
+            };
+
+            for (let category in categories) {
+
+                let filtered = recipes.filter(r => r.category === category);
+
+                document.getElementById(categories[category]).innerHTML =
+                    filtered.map(createCard).join("");
+            }
+
+            document.getElementById("popularRecipes").innerHTML =
+                recipes.slice(0, 6).map(createCard).join("");
+        }
+
+        // OPEN RECIPE DETAILS
+
+        let previousPage = "home";
+
+        function openRecipe(id) {
+
+            let r = recipes.find(item => item.id === id);
+
+            if (!r) return;
+
+            previousPage = r.category;
+
+            document.getElementById("detailName").innerText = r.name;
+            document.getElementById("detailGujarati").innerText = r.gu;
+            document.getElementById("detailImage").src = r.img;
+            document.getElementById("detailDescription").innerText = r.desc;
+
+            document.getElementById("ingredients").innerHTML =
+                r.ingredients.map(x => `<li>${x}</li>`).join("");
+
+            document.getElementById("steps").innerHTML =
+                r.steps.map(x => `<li>${x}</li>`).join("");
+
+            showPage("details");
+        }
+
+        // BACK BUTTON
+
+        function goBack() {
+            showPage(previousPage);
+        }
+
+        // SEARCH RECIPE
+
+        function searchRecipe() {
+
+            let value = document.getElementById("search").value.toLowerCase();
+
+            let filtered = recipes.filter(r =>
+                (r.name + " " + r.gu).toLowerCase().includes(value)
+            );
+
+            document.getElementById("popularRecipes").innerHTML =
+                filtered.map(createCard).join("");
+
+        }
+
+        // START WEBSITE
+
+        loadRecipes();
+
+    </script>
+
+</body>
+
+</html>

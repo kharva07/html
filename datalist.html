@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Pincode Datalist</title>
+</head>
+
+<body>
+
+    <h2>Student Registration</h2>
+
+    <label>Enter Pincode:</label>
+
+    <input type="text" id="pin" list="pincodes" placeholder="Enter Pincode" oninput="showCity()">
+
+    <datalist id="pincodes">
+        <option value="364001">
+        <option value="360001">
+        <option value="380001">
+        <option value="395001">
+        <option value="390001">
+        <option value="361001">
+    </datalist>
+
+    <br><br>
+
+    <label>City Name:</label>
+
+    <input type="text" id="city" readonly>
+
+    <script>
+        function showCity() {
+
+            var pin = document.getElementById("pin").value;
+
+            var data = {
+                "364001": "Bhavnagar",
+                "360001": "Rajkot",
+                "380001": "Ahmedabad",
+                "395001": "Surat",
+                "390001": "Vadodara",
+                "361001": "Jamnagar"
+            };
+
+            document.getElementById("city").value = data[pin] || "";
+
+        }
+    </script>
+
+</body>
+
+</html>

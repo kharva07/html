@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My English Library</title>
+
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #f4efe6;
+            color: #30251f;
+            font-family: Georgia, serif;
+        }
+
+        header {
+            background: #38251d;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 15px;
+            background: white;
+        }
+
+        button,
+        select {
+            padding: 11px 15px;
+            border: 0;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button {
+            background: #855535;
+            color: white
+        }
+
+        button:hover {
+            background: #51331f
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-size: 16px;
+        }
+
+        .books {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 17px;
+        }
+
+        .book {
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 10px #0001;
+        }
+
+        .cover {
+            font-size: 45px;
+            margin: 10px
+        }
+
+        .book h3 {
+            min-height: 40px
+        }
+
+        #reader {
+            display: none;
+            background: white;
+            color: #30251f;
+            padding: 22px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        #story {
+            white-space: pre-wrap;
+            font-size: 19px;
+            line-height: 1.9;
+            min-height: 350px;
+            overflow-wrap: anywhere;
+        }
+
+        .tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        #status {
+            color: #97734e
+        }
+
+        #pageInfo {
+            text-align: center;
+            margin: 15px
+        }
+
+        .progress {
+            background: #ddd;
+            height: 7px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        #progressBar {
+            background: #9b6941;
+            height: 7px;
+            width: 0%;
+            border-radius: 8px;
+        }
+
+        .dark {
+            background: #17191f;
+            color: white
+        }
+
+        .dark nav,
+        .dark .book,
+        .dark #reader {
+            background: #252832;
+            color: white;
+        }
+
+        .dark input {
+            background: #252832;
+            color: white
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>📚 MY DIGITAL LIBRARY</h1>
+        <p>50 English Classic Books</p>
+        <p>Read • Learn • Grow</p>
+    </header>
+
+    <nav>
+        <button onclick="home()">🏠 Home</button>
+        <button onclick="showFav()">❤️ Favourites</button>
+        <button onclick="document.body.classList.toggle('dark')">
+            🌙 Dark Mode
+        </button>
+    </nav>
+
+    <div class="container">
+
+        <input id="search" placeholder="🔍 Search books..." oninput="render()">
+
+        <h2 id="heading">📖 Explore Books</h2>
+        <div class="books" id="bookList"></div>
+
+        <div id="reader">
+
+            <h2 id="bookTitle"></h2>
+            <p id="author"></p>
+
+            <p id="status">Loading book...</p>
+
+            <div class="progress">
+                <div id="progressBar"></div>
+            </div>
+
+            <div class="tools">
+                <button onclick="changeFont(2)">A+</button>
+                <button onclick="changeFont(-2)">A-</button>
+
+                <select id="language">
+                    <option value="gu">ગુજરાતી</option>
+                    <option value="hi">हिंदी</option>
+                    <option value="en">English</option>
+                </select>
+
+                <button onclick="translatePage()">🌐 Translate Page</button>
+            </div>
+
+            <hr>
+
+            <div id="story">Please wait...</div>
+
+            <div id="pageInfo"></div>
+
+            <div class="tools">
+                <button onclick="previousPage()">⬅ Previous Page</button>
+                <button onclick="nextPage()">Next Page ➡</button>
+                <button onclick="openSource()">Original Source ↗</button>
+                <button onclick="closeReader()">✖ Close</button>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>📚 My Digital Library</footer>
+
+    <script>
+
+        // 50 English books
+
+        const books = [
+            ["Pride and Prejudice", "Jane Austen", "1342"],
+            ["Sense and Sensibility", "Jane Austen", "161"],
+            ["Emma", "Jane Austen", "158"],
+            ["Persuasion", "Jane Austen", "105"],
+            ["Northanger Abbey", "Jane Austen", "121"],
+            ["Mansfield Park", "Jane Austen", "141"],
+            ["A Christmas Carol", "Charles Dickens", "46"],
+            ["Oliver Twist", "Charles Dickens", "730"],
+            ["David Copperfield", "Charles Dickens", "766"],
+            ["Great Expectations", "Charles Dickens", "1400"],
+            ["A Tale of Two Cities", "Charles Dickens", "98"],
+            ["The Pickwick Papers", "Charles Dickens", "580"],
+            ["Adventures of Sherlock Holmes", "Arthur Conan Doyle", "1661"],
+            ["The Sign of Four", "Arthur Conan Doyle", "209"],
+            ["The Hound of the Baskervilles", "Arthur Conan Doyle", "2852"],
+            ["The Return of Sherlock Holmes", "Arthur Conan Doyle", "108"],
+            ["The Adventures of Tom Sawyer", "Mark Twain", "74"],
+            ["Adventures of Huckleberry Finn", "Mark Twain", "76"],
+            ["The Prince and the Pauper", "Mark Twain", "1837"],
+            ["Alice's Adventures in Wonderland", "Lewis Carroll", "11"],
+            ["Through the Looking-Glass", "Lewis Carroll", "12"],
+            ["The Jungle Book", "Rudyard Kipling", "236"],
+            ["Kim", "Rudyard Kipling", "2226"],
+            ["Treasure Island", "Robert Louis Stevenson", "120"],
+            ["Dr Jekyll and Mr Hyde", "Robert Louis Stevenson", "43"],
+            ["Kidnapped", "Robert Louis Stevenson", "421"],
+            ["Frankenstein", "Mary Shelley", "84"],
+            ["Dracula", "Bram Stoker", "345"],
+            ["The Time Machine", "H G Wells", "35"],
+            ["The Invisible Man", "H G Wells", "5230"],
+            ["The War of the Worlds", "H G Wells", "36"],
+            ["The Wonderful Wizard of Oz", "L Frank Baum", "55"],
+            ["Little Women", "Louisa May Alcott", "514"],
+            ["Black Beauty", "Anna Sewell", "271"],
+            ["Anne of Green Gables", "Lucy Maud Montgomery", "45"],
+            ["The Secret Garden", "Frances Hodgson Burnett", "113"],
+            ["A Little Princess", "Frances Hodgson Burnett", "146"],
+            ["Robinson Crusoe", "Daniel Defoe", "521"],
+            ["Gulliver's Travels", "Jonathan Swift", "829"],
+            ["The Call of the Wild", "Jack London", "215"],
+            ["White Fang", "Jack London", "910"],
+            ["Moby Dick", "Herman Melville", "2701"],
+            ["The Scarlet Letter", "Nathaniel Hawthorne", "25344"],
+            ["The Picture of Dorian Gray", "Oscar Wilde", "174"],
+            ["The Importance of Being Earnest", "Oscar Wilde", "844"],
+            ["The Odyssey", "Homer", "1727"],
+            ["The Iliad", "Homer", "6130"],
+            ["The Republic", "Plato", "1497"],
+            ["Meditations", "Marcus Aurelius", "2680"],
+            ["The Art of War", "Sun Tzu", "132"]
+        ];
+
+        let current = 0;
+        let page = 0;
+        let pages = [];
+        let fontSize = 19;
+        let sourceURL = "";
+        let favourites = JSON.parse(
+            localStorage.getItem("bookFavs") || "[]"
+        );
+        let onlyFav = false;
+
+        function render() {
+
+            const q = document.getElementById("search").value.toLowerCase();
+
+            const list = books.map((b, i) => ({ ...b, index: i }))
+                .filter(b =>
+                    (!onlyFav || favourites.includes(b.index)) &&
+                    (b[0].toLowerCase().includes(q) ||
+                        b[1].toLowerCase().includes(q))
+                );
+
+            document.getElementById("bookList").innerHTML =
+                list.map(b => `
+ <div class="book">
+ <div class="cover">📖</div>
+ <h3>${b[0]}</h3>
+ <p>${b[1]}</p>
+ <button onclick="openBook(${b.index})">Read Now</button>
+ <button onclick="toggleFav(${b.index})">
+ ${favourites.includes(b.index) ? "❤️" : "🤍"}
+ </button>
+ </div>
+ `).join("") || "<p>No books found.</p>";
+        }
+
+        async function openBook(i) {
+
+            current = i;
+            page = 0;
+            pages = [];
+
+            const b = books[i];
+
+            document.getElementById("reader").style.display = "block";
+            document.getElementById("bookList").style.display = "none";
+            document.getElementById("search").style.display = "none";
+
+            document.getElementById("bookTitle").innerText = b[0];
+            document.getElementById("author").innerText = "Author: " + b[1];
+            document.getElementById("story").innerText = "Loading original story...";
+            document.getElementById("status").innerText = "Connecting to book library...";
+
+            document.getElementById("reader").scrollIntoView();
+
+            try {
+
+                // Find the book using the Gutenberg catalogue
+
+                const api = "https://gutendex.com/books/?ids=" + b[2];
+                const response = await fetch(api);
+
+                if (!response.ok) throw new Error("Book catalogue unavailable");
+
+                const data = await response.json();
+
+                if (!data.results || !data.results.length)
+                    throw new Error("Book not found");
+
+                const result = data.results[0];
+                const formats = result.formats;
+
+                let textURL =
+                    formats["text/plain; charset=utf-8"] ||
+                    formats["text/plain; charset=us-ascii"] ||
+                    formats["text/plain"];
+
+                if (!textURL) {
+                    throw new Error("Plain text is not available for this book.");
+                }
+
+                sourceURL = textURL;
+
+                const textResponse = await fetch(textURL);
+
+                if (!textResponse.ok) throw new Error("Unable to load book text");
+
+                let text = await textResponse.text();
+
+                if (text.length < 500)
+                    throw new Error("Book text is unavailable");
+
+                // Remove Project Gutenberg headers and footers
+
+                const start = text.search(/\*\*\*\s*START OF (THE|THIS) PROJECT GUTENBERG/);
+
+                const end = text.search(/\*\*\*\s*END OF (THE|THIS) PROJECT GUTENBERG/);
+
+                if (start >= 0 && end > start) {
+                    const headerEnd = text.indexOf("\n", start);
+                    text = text.substring(headerEnd + 1, end);
+                }
+
+                // Split full book text into reading pages
+
+                pages = splitPages(text, 2600);
+
+                showPage();
+
+            } catch (error) {
+
+                document.getElementById("status").innerText =
+                    "Book could not load: " + error.message;
+
+                document.getElementById("story").innerText =
+                    "The original book text could not be loaded. Please check your internet connection or open the original source.";
+
+            }
+
+        }
+
+        function splitPages(text, size) {
+
+            let result = [];
+            let remaining = text.trim();
+
+            while (remaining.length > 0) {
+
+                let cut = Math.min(size, remaining.length);
+
+                if (cut < remaining.length) {
+                    let space = remaining.lastIndexOf(" ", cut);
+                    if (space > size * .7) cut = space;
+                }
+
+                result.push(remaining.substring(0, cut).trim());
+                remaining = remaining.substring(cut).trim();
+
+            }
+
+            return result;
+        }
+
+        function showPage() {
+
+            if (!pages.length) return;
+
+            document.getElementById("story").innerText = pages[page];
+
+            document.getElementById("story").style.fontSize = fontSize + "px";
+
+            document.getElementById("pageInfo").innerText =
+                "Page " + (page + 1) + " of " + pages.length;
+
+            document.getElementById("progressBar").style.width =
+                ((page + 1) / pages.length * 100) + "%";
+
+            document.getElementById("status").innerText =
+                "Original English Book • " + pages.length + " Reading Pages";
+        }
+
+        function nextPage() {
+            if (page < pages.length - 1) {
+                page++;
+                showPage();
+                document.getElementById("reader").scrollIntoView();
+            }
+        }
+
+        function previousPage() {
+            if (page > 0) {
+                page--;
+                showPage();
+                document.getElementById("reader").scrollIntoView();
+            }
+        }
+
+        function changeFont(n) {
+            fontSize = Math.max(13, Math.min(36, fontSize + n));
+            document.getElementById("story").style.fontSize = fontSize + "px";
+        }
+
+        function translatePage() {
+
+            if (!pages.length) return;
+
+            const lang = document.getElementById("language").value;
+
+            if (lang === "en") {
+                showPage();
+                return;
+            }
+
+            const text = pages[page];
+
+            const url = "https://translate.google.com/?sl=en&tl=" +
+                lang + "&text=" + encodeURIComponent(text) + "&op=translate";
+
+            window.open(url, "_blank");
+
+        }
+
+        function openSource() {
+            if (sourceURL) window.open(sourceURL, "_blank");
+        }
+
+        function closeReader() {
+            document.getElementById("reader").style.display = "none";
+            document.getElementById("reader").style.display = "none";
+            document.getElementById("bookList").style.display = "grid";
+            document.getElementById("search").style.display = "block";
+        }
+
+        function toggleFav(i) {
+
+            if (favourites.includes(i)) {
+                favourites = favourites.filter(x => x !== i);
+            } else {
+                favourites.push(i);
+            }
+
+            localStorage.setItem("bookFavs", JSON.stringify(favourites));
+            render();
+        }
+
+        function showFav() {
+            closeReader();
+            onlyFav = true;
+            document.getElementById("heading").innerText = "❤️ Favourite Books";
+            render();
+        }
+
+        function home() {
+            closeReader();
+            onlyFav = false;
+            document.getElementById("search").value = "";
+            document.getElementById("heading").innerText = "📖 Explore Books";
+            render();
+        }
+
+        render();
+
+    </script>
+</body>
+
+</html>

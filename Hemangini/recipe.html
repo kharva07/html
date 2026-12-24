@@ -1,0 +1,616 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rasoi - Food & Recipe Blog</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #fffdf9;
+    color: #29251f;
+}
+
+header {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 12px #00000010;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    color: #d65a32;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    margin-left: 25px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #d65a32;
+}
+
+.hero {
+    margin: 30px auto;
+    width: 90%;
+    min-height: 400px;
+    border-radius: 22px;
+    background:
+    linear-gradient(90deg,rgba(0,0,0,.75),rgba(0,0,0,.1)),
+    url("https://images.unsplash.com/photo-1547592180-85f173990554?w=1400");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 55px;
+    color: white;
+}
+
+.hero-content {
+    max-width: 520px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.main-btn {
+    background: #e65f36;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.section {
+    width: 90%;
+    margin: 55px auto;
+}
+
+.section-title {
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(130px,1fr));
+    gap: 18px;
+}
+
+.category {
+    background: white;
+    border-radius: 13px;
+    text-align: center;
+    padding: 20px 10px;
+    box-shadow: 0 3px 15px #00000010;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.category:hover {
+    transform: translateY(-5px);
+    color: #d65a32;
+}
+
+.category span {
+    font-size: 35px;
+}
+
+.category h3 {
+    margin-top: 10px;
+    font-size: 16px;
+}
+
+.search-area {
+    width: 90%;
+    margin: 35px auto;
+    display: flex;
+    gap: 10px;
+}
+
+.search-area input {
+    flex: 1;
+    padding: 17px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+    min-width: 0;
+}
+
+.search-area button {
+    padding: 15px 25px;
+    border: none;
+    background: #d65a32;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+    gap: 25px;
+}
+
+.recipe-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px #00000010;
+    transition: .3s;
+    cursor: pointer;
+}
+
+.recipe-card:hover {
+    transform: translateY(-6px);
+}
+
+.recipe-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.recipe-info {
+    padding: 18px;
+}
+
+.recipe-info small {
+    color: #d65a32;
+    font-weight: bold;
+}
+
+.recipe-info h3 {
+    margin: 10px 0;
+    font-size: 21px;
+}
+
+.recipe-info p {
+    color: #777;
+    font-size: 14px;
+}
+
+#details {
+    display: none;
+    width: 90%;
+    max-width: 1000px;
+    margin: 40px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px #00000012;
+}
+
+#details img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+#details h2 {
+    color: #d65a32;
+    margin: 20px 0;
+    font-size: 30px;
+}
+
+#details h3 {
+    margin: 25px 0 12px;
+}
+
+#details li {
+    margin: 10px 0 10px 22px;
+    line-height: 1.7;
+}
+
+.back-btn {
+    background: #333;
+    color: white;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+#message {
+    text-align: center;
+    color: #d65a32;
+    margin: 15px;
+}
+
+footer {
+    margin-top: 70px;
+    background: #29251f;
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+footer p {
+    margin-top: 10px;
+    color: #ccc;
+}
+
+@media(max-width:650px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 8px;
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 30px;
+        min-height: 350px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .search-area {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Rasoi.</div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#recipes">Recipes</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Discover The Art Of Cooking</h1>
+        <p>
+            Explore delicious recipes from around the world.
+            Find your favourite food and make every meal special.
+        </p>
+        <button class="main-btn"
+        onclick="document.getElementById('recipes').scrollIntoView({behavior:'smooth'})">
+            Explore Recipes
+        </button>
+    </div>
+</section>
+
+<section class="section" id="categories">
+    <h2 class="section-title">Explore Categories</h2>
+
+    <div class="categories">
+
+        <div class="category" onclick="filterCategory('Gujarati')">
+            <span>🍛</span>
+            <h3>Gujarati</h3>
+        </div>
+
+        <div class="category" onclick="filterCategory('Punjabi')">
+            <span>🥘</span>
+            <h3>Punjabi</h3>
+        </div>
+
+        <div class="category" onclick="filterCategory('South Indian')">
+            <span>🥞</span>
+            <h3>South Indian</h3>
+        </div>
+
+        <div class="category" onclick="filterCategory('Chinese')">
+            <span>🍜</span>
+            <h3>Chinese</h3>
+        </div>
+
+        <div class="category" onclick="filterCategory('Italian')">
+            <span>🍕</span>
+            <h3>Italian</h3>
+        </div>
+
+        <div class="category" onclick="filterCategory('Dessert')">
+            <span>🍰</span>
+            <h3>Desserts</h3>
+        </div>
+
+    </div>
+</section>
+
+<div class="search-area">
+    <input type="text" id="search"
+    placeholder="Search in English or Gujarati... (Dhokla, ઢોકળા)"
+    onkeydown="if(event.key==='Enter') searchRecipes()">
+
+    <button onclick="searchRecipes()">Search</button>
+</div>
+
+<section class="section" id="recipes">
+    <h2 class="section-title">Our Delicious Recipes</h2>
+
+    <div id="message"></div>
+    <div class="recipe-grid" id="recipeGrid"></div>
+</section>
+
+<div id="details"></div>
+
+<footer>
+    <h2>Rasoi - Food & Recipe Blog</h2>
+    <p>Good Food. Good Mood. Happy Cooking.</p>
+</footer>
+
+<script>
+
+const recipes = [
+
+{
+name:"Gujarati Dhokla",
+gu:"ઢોકળા",
+category:"Gujarati",
+time:"25 Minutes",
+image:"https://www.spiceupthecurry.com/wp-content/uploads/2012/03/Rava-dhokla-1.jpg",
+ingredients:["Besan - 1 cup","Curd - 1/2 cup","Ginger paste - 1 tsp","Green chilli - 2","Eno - 1 tsp","Salt","Mustard seeds","Curry leaves"],
+steps:["Mix besan, curd, ginger, chilli and salt.","Add water and make a smooth batter.","Add Eno and mix gently.","Pour into a greased plate.","Steam for 15 minutes.","Prepare mustard seed and curry leaf tempering.","Pour tempering over dhokla and serve."]
+},
+
+{
+name:"Gujarati Thepla",
+gu:"થેપલા",
+category:"Gujarati",
+time:"30 Minutes",
+image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTu8JJ6K-kPOnOC9c2dfQwghvZc8NwGffyVuVFbTEgBkXG3emj12ntN9Q9&s=10",
+ingredients:["Wheat flour - 2 cups","Methi leaves","Curd","Turmeric","Chilli powder","Salt","Oil"],
+steps:["Mix all ingredients.","Add water and knead dough.","Make small balls.","Roll into thin circles.","Cook on a hot tawa with oil.","Serve with curd or pickle."]
+},
+
+{
+name:"Gujarati Khandvi",
+gu:"ખાંડવી",
+category:"Gujarati",
+time:"35 Minutes",
+image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDIMZDUY4HMjx_VrL-C9WnkFZsFHJIb7-T4PiU7GVqMSZKLHblY5km8PtM&s=10",
+ingredients:["Besan - 1 cup","Curd - 1 cup","Water","Turmeric","Salt","Mustard seeds","Curry leaves"],
+steps:["Mix besan, curd and water.","Cook while stirring continuously.","Spread a thin layer on a plate.","Allow it to cool.","Cut and roll carefully.","Add mustard seed tempering."]
+},
+
+{
+name:"Punjabi Chole",
+gu:"છોલે",
+category:"Punjabi",
+time:"40 Minutes",
+image:"https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_960,w_960//InstamartAssets/Punjabi_Chole.webp",
+ingredients:["Chickpeas","Onion","Tomato","Ginger garlic paste","Chole masala","Oil","Salt"],
+steps:["Soak chickpeas overnight.","Pressure cook until soft.","Prepare onion and tomato masala.","Add spices and chickpeas.","Cook for 10 minutes.","Serve hot with bhature."]
+},
+
+{
+name:"Paneer Butter Masala",
+gu:"પનીર બટર મસાલા",
+category:"Punjabi",
+time:"30 Minutes",
+image:"https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=700",
+ingredients:["Paneer","Tomatoes","Onions","Butter","Cream","Ginger garlic paste","Spices"],
+steps:["Heat butter in a pan.","Prepare tomato and onion gravy.","Blend until smooth.","Add spices and paneer.","Add cream and cook gently.","Serve hot."]
+},
+
+{
+name:"Masala Dosa",
+gu:"મસાલા ઢોસા",
+category:"South Indian",
+time:"30 Minutes",
+image:"https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=700",
+ingredients:["Dosa batter","Potatoes","Onion","Mustard seeds","Curry leaves","Turmeric","Salt"],
+steps:["Boil and mash potatoes.","Prepare potato masala.","Heat a dosa pan.","Spread batter in a circle.","Add oil and cook until crisp.","Add potato masala and fold."]
+},
+
+{
+name:"Idli",
+gu:"ઇડલી",
+category:"South Indian",
+time:"25 Minutes",
+image:"https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=700",
+ingredients:["Idli batter","Water","Oil"],
+steps:["Grease idli moulds.","Pour batter into moulds.","Steam for 12 to 15 minutes.","Allow to cool slightly.","Remove and serve with chutney."]
+},
+
+{
+name:"Veg Hakka Noodles",
+gu:"વેજ હક્કા નૂડલ્સ",
+category:"Chinese",
+time:"20 Minutes",
+image:"https://www.subbuskitchen.com/wp-content/uploads/2014/01/Veg-Noodles.jpg",
+ingredients:["Noodles","Carrot","Capsicum","Cabbage","Soy sauce","Chilli sauce","Oil"],
+steps:["Boil noodles and drain.","Heat oil in a wok.","Add vegetables.","Stir fry on high heat.","Add sauces and noodles.","Mix and serve hot."]
+},
+
+{
+name:"Veg Manchurian",
+gu:"વેજ મંચુરિયન",
+category:"Chinese",
+time:"35 Minutes",
+image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmfBQfEwG6SctT6G5xVjsVb92dfMJwaUjrUcjSTnB7UtZgabFKb7I5GS9R&s=10",
+ingredients:["Cabbage","Carrot","Corn flour","Maida","Garlic","Soy sauce","Chilli sauce"],
+steps:["Mix chopped vegetables with flour.","Make small balls.","Fry until golden.","Prepare sauce in another pan.","Add balls and mix.","Serve hot."]
+},
+
+{
+name:"Margherita Pizza",
+gu:"માર્ઘેરિટા પિઝા",
+category:"Italian",
+time:"30 Minutes",
+image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSo7esJRtgmRasrvdhFjfBs5Jqqki8f8Knd8PdZM54GjdFZmIYOiy1qP3JT&s=10",
+ingredients:["Pizza base","Pizza sauce","Mozzarella cheese","Tomato","Basil leaves","Olive oil"],
+steps:["Spread pizza sauce on the base.","Add cheese and tomato.","Add basil leaves.","Bake until cheese melts.","Slice and serve."]
+},
+
+{
+name:"White Sauce Pasta",
+gu:"વ્હાઇટ સોસ પાસ્તા",
+category:"Italian",
+time:"25 Minutes",
+image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYhfYeVm-5aZ8iVI01TTPte0GulufIS0obmP6hksWpq5WYfXme7V7sHRo&s=10",
+ingredients:["Pasta","Butter","Milk","Maida","Cheese","Black pepper","Salt"],
+steps:["Boil pasta.","Melt butter in a pan.","Add maida and stir.","Gradually add milk.","Add cheese and seasoning.","Mix pasta into the sauce."]
+},
+
+{
+name:"Gulab Jamun",
+gu:"ગુલાબજાંબુ",
+category:"Dessert",
+time:"40 Minutes",
+image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQocjh1xEyhbB_EOWW1WXfPY9DXMztO-47d9ZZ0z-7xqSOlTo57XRRoZQg&s=10",
+ingredients:["Milk powder","Maida","Milk","Ghee","Sugar","Cardamom","Water"],
+steps:["Prepare soft dough.","Make small round balls.","Fry on low heat.","Prepare sugar syrup.","Add fried balls to warm syrup.","Allow to soak before serving."]
+}
+
+];
+
+function showRecipes(list) {
+
+    const grid = document.getElementById("recipeGrid");
+
+    document.getElementById("details").style.display = "none";
+
+    if(list.length === 0) {
+        grid.innerHTML = "";
+        document.getElementById("message").innerText =
+        "No recipe found. Try another name.";
+        return;
+    }
+
+    document.getElementById("message").innerText =
+    list.length + " recipes available";
+
+    grid.innerHTML = list.map(recipe => {
+
+        const index = recipes.indexOf(recipe);
+
+        return `
+            <div class="recipe-card" onclick="showDetails(${index})">
+                <img src="${recipe.image}" alt="${recipe.name}">
+                <div class="recipe-info">
+                    <small>${recipe.category}</small>
+                    <h3>${recipe.name}</h3>
+                    <p>Cooking Time: ${recipe.time}</p>
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+
+function showDetails(index) {
+
+    const recipe = recipes[index];
+
+    const ingredientHTML = recipe.ingredients
+        .map(item => `<li>${item}</li>`).join("");
+
+    const stepsHTML = recipe.steps
+        .map(item => `<li>${item}</li>`).join("");
+
+    const details = document.getElementById("details");
+
+    details.style.display = "block";
+
+    details.innerHTML = `
+        <button class="back-btn" onclick="closeDetails()">← Back to Recipes</button>
+
+        <img src="${recipe.image}" alt="${recipe.name}">
+
+        <h2>${recipe.name} / ${recipe.gu}</h2>
+
+        <p><b>Category:</b> ${recipe.category}</p>
+        <p><b>Cooking Time:</b> ${recipe.time}</p>
+
+        <h3>Ingredients</h3>
+        <ul>${ingredientHTML}</ul>
+
+        <h3>Cooking Instructions</h3>
+        <ol>${stepsHTML}</ol>
+    `;
+
+    details.scrollIntoView({behavior:"smooth"});
+}
+
+function closeDetails() {
+    document.getElementById("details").style.display = "none";
+    document.getElementById("recipes").scrollIntoView({behavior:"smooth"});
+}
+
+function searchRecipes() {
+
+    const query = document.getElementById("search")
+        .value.trim().toLowerCase();
+
+    if(!query) {
+        showRecipes(recipes);
+        return;
+    }
+
+    const filtered = recipes.filter(recipe =>
+
+        recipe.name.toLowerCase().includes(query) ||
+        recipe.gu.toLowerCase().includes(query) ||
+        recipe.category.toLowerCase().includes(query)
+
+    );
+
+    showRecipes(filtered);
+}
+
+function filterCategory(category) {
+
+    document.getElementById("search").value = "";
+
+    const filtered = recipes.filter(recipe =>
+        recipe.category === category
+    );
+
+    showRecipes(filtered);
+
+    document.getElementById("recipes").scrollIntoView({
+        behavior:"smooth"
+    });
+}
+
+showRecipes(recipes);
+
+</script>
+
+</body>
+</html>

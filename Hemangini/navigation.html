@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title></title>
+    
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #f5f1e8;
+        }
+
+        header {
+            background: #30251d;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background: #60452f;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 25px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            background: #c18b50;
+            border-radius: 5px;
+        }
+
+        .page {
+            display: none;
+            padding: 30px;
+            min-height: 400px;
+            text-align: center;
+        }
+
+        #home {
+            display: block;
+        }
+
+        h1 {
+            color: #60452f;
+        }
+
+        .book {
+            display: inline-block;
+            background: white;
+            width: 200px;
+            margin: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #aaa;
+        }
+
+        .book img {
+            width: 150px;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        button {
+            background: #60452f;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        input,
+        textarea {
+            width: 60%;
+            padding: 12px;
+            margin: 10px;
+        }
+
+        footer {
+            background: #30251d;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+
+    <script>
+        function showPage(pageName) {
+            let pages = document.getElementsByClassName("page");
+
+            for (let i = 0; i < pages.length; i++) {
+                pages[i].style.display = "none";
+            }
+
+            document.getElementById(pageName).style.display = "block";
+        }
+    </script>
+</head>
+
+<body>
+
+    <header>
+        <h1 style="background-color:burlywood;">ONLINE
+BOOK READING</style></h1>
+        <p>Read Your Favourite Books Anytime, Anywhere</p>
+    </header>
+
+    <nav>
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('about')">About</a>
+        <a onclick="showPage('services')">Services</a>
+        <a onclick="showPage('contact')">Contact</a>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page">
+
+        <h1>Welcome to Our Library</h1>
+        <p>Discover amazing stories and enjoy reading online.</p>
+
+        <div class="book">
+            <img src="https://covers.openlibrary.org/b/title/The%20Jungle%20Book-L.jpg">
+            <h3>The Jungle Book</h3>
+            <button onclick="window.open('https://www.gutenberg.org/ebooks/236','_blank')">Read Book</button>
+        </div>
+
+        <div class="book">
+            <img src="https://covers.openlibrary.org/b/title/Alice%27s%20Adventures%20in%20Wonderland-L.jpg">
+            <h3>Alice in Wonderland</h3>
+            <button onclick="window.open('https://www.gutenberg.org/ebooks/11','_blank')">Read Book</button>
+        </div>
+
+        <div class="book">
+            <img src="https://covers.openlibrary.org/b/title/Dracula-L.jpg">
+            <h3>Dracula</h3>
+            <button onclick="window.open('https://www.gutenberg.org/ebooks/345','_blank')">Read Book</button>
+        </div>
+
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="about" class="page">
+
+        <h1>About Us</h1>
+
+        <h2>Welcome to Online Book Reading</h2>
+
+        <p>
+            Our website is an online reading platform where
+            readers can explore different types of books.
+        </p>
+
+        <p>
+            We provide story books, novels, educational books
+            and many more interesting reading materials.
+        </p>
+
+        <p>
+            Our goal is to develop reading habits and make
+            knowledge available to everyone.
+        </p>
+
+    </div>
+
+    <!-- SERVICES PAGE -->
+    <div id="services" class="page">
+
+        <h1>Our Services</h1>
+
+        <div class="book">
+            <h2>Story Books</h2>
+            <p>Read interesting and amazing stories.</p>
+        </div>
+
+        <div class="book">
+            <h2>Novels</h2>
+            <p>Explore different types of novels.</p>
+        </div>
+
+        <div class="book">
+            <h2>Educational Books</h2>
+            <p>Improve your knowledge and skills.</p>
+        </div>
+
+        <div class="book">
+            <h2>Free Reading</h2>
+            <p>Enjoy free online reading resources.</p>
+        </div>
+
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page">
+
+        <h1>Contact Us</h1>
+
+        <p>Have any questions? Contact us.</p>
+
+        <form onsubmit="event.preventDefault(); alert('Thank you for contacting us!');">
+
+            <input type="text" placeholder="Enter Your Name" required>
+            <br>
+
+            <input type="email" placeholder="Enter Your Email" required>
+            <br>
+
+            <textarea placeholder="Enter Your Message" rows="5" required></textarea>
+            <br>
+
+            <button type="submit">Submit</button>
+
+        </form>
+
+    </div>
+
+    <footer>
+        <p>© 2026 Online Book Reading Website | All Rights Reserved</p>
+    </footer>
+
+</body>
+
+</html>
