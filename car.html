@@ -1,0 +1,742 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoWorld | Car Showroom</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fa;
+    color: #202533;
+}
+
+header {
+    background: #101827;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #ffb800;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    font-size: 14px;
+}
+
+.hero {
+    background: linear-gradient(110deg, #101827, #263d5e);
+    color: white;
+    padding: 65px 7%;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #d2d8e3;
+    margin-bottom: 25px;
+}
+
+.search-box {
+    max-width: 700px;
+    margin: auto;
+    display: flex;
+    background: white;
+    padding: 7px;
+    border-radius: 8px;
+}
+
+.search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 14px;
+    font-size: 16px;
+    min-width: 0;
+}
+
+.search-box button {
+    background: #ffb800;
+    border: none;
+    padding: 14px 24px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+.section-title {
+    font-size: 27px;
+    margin-bottom: 25px;
+}
+
+.filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.filters select {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: white;
+    min-width: 170px;
+}
+
+.car-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.car-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 15px #00000012;
+    transition: .3s;
+}
+
+.car-card:hover {
+    transform: translateY(-5px);
+}
+
+.car-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    background: #ddd;
+}
+
+.car-info {
+    padding: 18px;
+}
+
+.car-info h3 {
+    margin-bottom: 8px;
+}
+
+.company {
+    color: #777;
+    font-size: 14px;
+}
+
+.price {
+    color: #e58b00;
+    font-size: 21px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.specs {
+    display: flex;
+    justify-content: space-between;
+    gap: 5px;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.specs span {
+    background: #f1f3f7;
+    padding: 8px 5px;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn {
+    padding: 11px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    flex: 1;
+    font-weight: bold;
+}
+
+.details-btn {
+    background: #101827;
+    color: white;
+}
+
+.compare-btn {
+    background: #ffb800;
+    color: #222;
+}
+
+.details {
+    display: none;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-top: 30px;
+    box-shadow: 0 3px 15px #00000012;
+}
+
+.details h2 {
+    margin-bottom: 15px;
+}
+
+.detail-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.detail-item {
+    background: #f3f5f9;
+    padding: 15px;
+    border-radius: 7px;
+}
+
+.detail-item strong {
+    display: block;
+    margin-bottom: 7px;
+    color: #777;
+    font-size: 13px;
+}
+
+.features {
+    margin-top: 20px;
+    line-height: 2;
+}
+
+.color-list {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.color {
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    border: 2px solid #ddd;
+    cursor: pointer;
+}
+
+.compare-section {
+    background: white;
+    margin-top: 40px;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    min-width: 500px;
+}
+
+.compare-table th,
+.compare-table td {
+    padding: 15px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+.compare-table th {
+    background: #101827;
+    color: white;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.remove-btn {
+    background: #e74c3c;
+    color: white;
+    padding: 7px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+footer {
+    background: #101827;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+.empty {
+    padding: 30px;
+    text-align: center;
+    background: white;
+    border-radius: 8px;
+    grid-column: 1 / -1;
+}
+
+@media(max-width:600px) {
+    .hero h1 {
+        font-size: 29px;
+    }
+    header {
+        justify-content: center;
+    }
+    nav {
+        text-align: center;
+    }
+    .search-box button {
+        padding: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">AutoWorld.</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#cars">Explore Cars</a>
+        <a href="#compare">Compare Cars</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>Find Your Dream Car</h1>
+    <p>Explore, Discover and Compare Cars From Different Companies</p>
+
+    <div class="search-box">
+        <input type="text" id="search"
+        placeholder="Search car or company...">
+        <button onclick="searchCars()">Search</button>
+    </div>
+</section>
+
+<div class="container" id="cars">
+
+    <h2 class="section-title">Explore Popular Cars</h2>
+
+    <div class="filters">
+        <select id="companyFilter" onchange="filterCars()">
+            <option value="all">All Companies</option>
+        </select>
+
+        <select id="fuelFilter" onchange="filterCars()">
+            <option value="all">All Fuel Types</option>
+            <option>Petrol</option>
+            <option>Diesel</option>
+            <option>Electric</option>
+            <option>CNG</option>
+        </select>
+    </div>
+
+    <div class="car-grid" id="carGrid"></div>
+
+    <div class="details" id="details"></div>
+
+    <section class="compare-section" id="compare">
+        <h2>Car Comparison</h2>
+        <p>Select cars to compare their specifications.</p>
+        <div id="comparison"></div>
+    </section>
+
+</div>
+
+<footer>
+    <h2>AutoWorld</h2>
+    <p>Find Your Perfect Car | Explore | Compare | Choose</p>
+    <p style="margin-top:10px">© 2026 AutoWorld. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+const cars = [
+
+{
+id:1, company:"Tata", name:"Nexon",
+price:"₹8.00 - 15.50 Lakh",
+fuel:"Petrol", mileage:"17.4 km/l",
+engine:"1199 cc", transmission:"Manual / AMT",
+seats:"5", power:"118 bhp",
+safety:"5 Star (tested variant)",
+image:"https://tse2.mm.bing.net/th/id/OIP.oJHo_SwVxwIjBlwCumeUhwHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+colors:["#ffffff","#222222","#b51e27","#777777"],
+features:["Touchscreen Infotainment","Sunroof (selected variants)","Airbags","ABS","Rear Camera","Connected Car Features"]
+},
+
+{
+id:2, company:"Maruti Suzuki", name:"Swift",
+price:"₹5.79 - 8.80 Lakh",
+fuel:"Petrol / CNG", mileage:"24.8 km/l",
+engine:"1197 cc", transmission:"Manual / AMT",
+seats:"5", power:"80 bhp",
+safety:"Variant dependent",
+image:"https://tse2.mm.bing.net/th/id/OIP.Tuz_ztBpMRN5Zt_vsiH7_AHaEo?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+colors:["#ffffff","#cc2222","#222222","#2255aa"],
+features:["SmartPlay Infotainment","Cruise Control","Rear AC Vents","6 Airbags","ABS","LED Headlamps"]
+},
+
+{
+id:3, company:"Hyundai", name:"Creta",
+price:"₹10.73 - 20.20 Lakh",
+fuel:"Petrol / Diesel", mileage:"17.4 - 21.8 km/l",
+engine:"1497 cc", transmission:"Manual / Automatic",
+seats:"5", power:"115 - 160 bhp",
+safety:"Variant dependent",
+image:"https://tse1.mm.bing.net/th/id/OIP.SrmSWvwKTVrZ6-YxunRBvAHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+colors:["#ffffff","#222222","#777777","#a32b2b"],
+features:["Panoramic Sunroof","360 Degree Camera","Ventilated Seats","ADAS (selected variants)","Wireless Charging","Digital Display"]
+},
+
+{
+id:4, company:"Mahindra", name:"Thar",
+price:"₹9.99 - 17.62 Lakh",
+fuel:"Petrol / Diesel", mileage:"15.2 km/l",
+engine:"1497 - 2184 cc", transmission:"Manual / Automatic",
+seats:"4", power:"118 - 150 bhp",
+safety:"Variant dependent",
+image:"https://tse1.mm.bing.net/th/id/OIP.11fRlIlo2jwPLoqgmXhwqwHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+colors:["#ffffff","#222222","#228844","#b3a27a"],
+features:["4x4 Capability (selected variants)","Adventure Design","Touchscreen","Cruise Control","Roll Cage","Off Road Features"]
+},
+
+{
+id:5, company:"Kia", name:"Seltos",
+price:"₹10.79 - 20.00 Lakh",
+fuel:"Petrol / Diesel", mileage:"17 - 20.7 km/l",
+engine:"1497 - 1493 cc", transmission:"Manual / Automatic",
+seats:"5", power:"115 - 160 bhp",
+safety:"Variant dependent",
+image:"https://www.kia.com/content/dam/kia2/in/en/our-vehicles/showroom/seltos/KIA_Seltos_KV_1920.jpg",
+colors:["#ffffff","#222222","#b72d36","#777777"],
+features:["Panoramic Display","360 Camera","Ventilated Seats","ADAS","Bose Sound System","Connected Car Technology"]
+},
+
+{
+id:6, company:"Toyota", name:"Fortuner",
+price:"₹33.65 - 51.44 Lakh",
+fuel:"Petrol / Diesel", mileage:"10 - 14.4 km/l",
+engine:"2694 - 2755 cc", transmission:"Manual / Automatic",
+seats:"7", power:"164 - 201 bhp",
+safety:"Variant dependent",
+image:"https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=700",
+colors:["#ffffff","#222222","#777777","#b5a27d"],
+features:["Powerful Engine","7 Seater","4x4 (selected variants)","Cruise Control","Touchscreen","Premium Interior"]
+},
+
+{
+id:7, company:"BMW", name:"3 Series",
+price:"₹72.90 Lakh onwards",
+fuel:"Petrol / Diesel", mileage:"Variant dependent",
+engine:"1998 cc", transmission:"Automatic",
+seats:"5", power:"258 bhp",
+safety:"Variant dependent",
+image:"https://images.unsplash.com/photo-1555215695-3004980ad54e?w=700",
+colors:["#ffffff","#222222","#2255aa","#777777"],
+features:["Luxury Interior","Digital Display","Premium Audio","Driving Modes","Parking Assistance","Advanced Safety"]
+},
+
+{
+id:8, company:"Mercedes-Benz", name:"C-Class",
+price:"₹58.60 Lakh onwards",
+fuel:"Petrol / Diesel", mileage:"Variant dependent",
+engine:"1496 - 1993 cc", transmission:"Automatic",
+seats:"5", power:"200+ bhp",
+safety:"Variant dependent",
+image:"https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=700",
+colors:["#ffffff","#222222","#777777","#b4a1a0"],
+features:["Luxury Dashboard","MBUX Infotainment","Ambient Lighting","Sunroof","Premium Seats","Advanced Safety"]
+},
+
+{
+id:9, company:"Tata", name:"Punch EV",
+price:"₹9.99 - 14.44 Lakh",
+fuel:"Electric", mileage:"315 - 421 km range",
+engine:"Electric Motor", transmission:"Automatic",
+seats:"5", power:"Variant dependent",
+safety:"Variant dependent",
+image:"https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=700",
+colors:["#ffffff","#222222","#2255aa","#b72d36"],
+features:["Electric Powertrain","Fast Charging","Regenerative Braking","Touchscreen","Connected Technology","Zero Tailpipe Emissions"]
+},
+
+{
+id:10, company:"Maruti Suzuki", name:"Baleno",
+price:"₹5.99 - 9.10 Lakh",
+fuel:"Petrol / CNG", mileage:"22.35 km/l",
+engine:"1197 cc", transmission:"Manual / AMT",
+seats:"5", power:"89 bhp",
+safety:"Variant dependent",
+image:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=700",
+colors:["#ffffff","#222222","#2255aa","#b5a27a"],
+features:["Head Up Display","360 Camera (selected variants)","SmartPlay Pro","Cruise Control","LED Lamps","6 Airbags"]
+}
+
+];
+
+let selectedCars = [];
+
+function displayCars(data) {
+
+const grid = document.getElementById("carGrid");
+grid.innerHTML = "";
+
+if(data.length === 0) {
+    grid.innerHTML = "<div class='empty'>No cars found. Try another search.</div>";
+    return;
+}
+
+data.forEach(car => {
+
+grid.innerHTML += `
+<div class="car-card">
+
+<img src="${car.image}" alt="${car.company} ${car.name}"
+onerror="this.src='https://placehold.co/700x400?text=Car+Image'">
+
+<div class="car-info">
+
+<h3>${car.company} ${car.name}</h3>
+
+<p class="company">${car.company}</p>
+
+<div class="price">${car.price}</div>
+
+<div class="specs">
+<span>${car.fuel}</span>
+<span>${car.seats} Seats</span>
+<span>${car.transmission}</span>
+</div>
+
+<div class="actions">
+<button class="btn details-btn"
+onclick="showDetails(${car.id})">View Details</button>
+
+<button class="btn compare-btn"
+onclick="addCompare(${car.id})">Compare +</button>
+</div>
+
+</div>
+</div>
+`;
+
+});
+
+}
+
+function showDetails(id) {
+
+const car = cars.find(c => c.id === id);
+const box = document.getElementById("details");
+
+box.style.display = "block";
+
+box.innerHTML = `
+<h2>${car.company} ${car.name} - Full Details</h2>
+
+<div class="detail-list">
+
+<div class="detail-item"><strong>Company</strong>${car.company}</div>
+<div class="detail-item"><strong>Price</strong>${car.price}</div>
+<div class="detail-item"><strong>Fuel Type</strong>${car.fuel}</div>
+<div class="detail-item"><strong>Mileage / Range</strong>${car.mileage}</div>
+<div class="detail-item"><strong>Engine</strong>${car.engine}</div>
+<div class="detail-item"><strong>Transmission</strong>${car.transmission}</div>
+<div class="detail-item"><strong>Seating Capacity</strong>${car.seats}</div>
+<div class="detail-item"><strong>Power</strong>${car.power}</div>
+<div class="detail-item"><strong>Safety</strong>${car.safety}</div>
+
+</div>
+
+<h3 class="features">Best Features</h3>
+
+<ul class="features">
+${car.features.map(f => `<li>${f}</li>`).join("")}
+</ul>
+
+<h3 style="margin-top:20px">Available Colors (Illustrative)</h3>
+
+<div class="color-list">
+${car.colors.map(c =>
+`<div class="color" style="background:${c}"
+title="${c}"></div>`
+).join("")}
+</div>
+
+<button class="btn details-btn"
+style="margin-top:25px;max-width:150px"
+onclick="document.getElementById('details').style.display='none'">
+Close Details
+</button>
+`;
+
+box.scrollIntoView({behavior:"smooth",block:"start"});
+
+}
+
+function searchCars() {
+
+const value = document.getElementById("search").value.toLowerCase();
+
+const result = cars.filter(car =>
+car.name.toLowerCase().includes(value) ||
+car.company.toLowerCase().includes(value) ||
+car.fuel.toLowerCase().includes(value)
+);
+
+displayCars(result);
+
+}
+
+function filterCars() {
+
+const company = document.getElementById("companyFilter").value;
+const fuel = document.getElementById("fuelFilter").value;
+
+const result = cars.filter(car => {
+
+return (company === "all" || car.company === company) &&
+(fuel === "all" || car.fuel.includes(fuel));
+
+});
+
+displayCars(result);
+
+}
+
+function addCompare(id) {
+
+const car = cars.find(c => c.id === id);
+
+if(selectedCars.some(c => c.id === id)) {
+    alert("This car is already selected!");
+    return;
+}
+
+if(selectedCars.length >= 3) {
+    alert("You can compare maximum 3 cars!");
+    return;
+}
+
+selectedCars.push(car);
+showComparison();
+
+}
+
+function removeCompare(id) {
+
+selectedCars = selectedCars.filter(c => c.id !== id);
+showComparison();
+
+}
+
+function showComparison() {
+
+const box = document.getElementById("comparison");
+
+if(selectedCars.length === 0) {
+    box.innerHTML = "<p style='margin-top:20px'>No cars selected for comparison.</p>";
+    return;
+}
+
+const fields = [
+["Company","company"],
+["Model","name"],
+["Price","price"],
+["Fuel Type","fuel"],
+["Mileage / Range","mileage"],
+["Engine","engine"],
+["Transmission","transmission"],
+["Seats","seats"],
+["Power","power"],
+["Safety","safety"],
+["Best Features","features"]
+];
+
+let html = "<div class='table-wrap'><table class='compare-table'>";
+
+html += "<tr><th>Specifications</th>";
+
+selectedCars.forEach(car => {
+html += `<th>${car.company} ${car.name}<br>
+<button class="remove-btn" style="margin-top:10px"
+onclick="removeCompare(${car.id})">Remove</button></th>`;
+});
+
+html += "</tr>";
+
+fields.forEach(field => {
+
+html += `<tr><td><b>${field[0]}</b></td>`;
+
+selectedCars.forEach(car => {
+
+let value = car[field[1]];
+
+if(Array.isArray(value)) {
+    value = value.join(", ");
+}
+
+html += `<td>${value}</td>`;
+
+});
+
+html += "</tr>";
+
+});
+
+html += "</table></div>";
+
+box.innerHTML = html;
+
+}
+
+document.getElementById("search").addEventListener("keyup", function(e) {
+if(e.key === "Enter") searchCars();
+});
+
+const companies = [...new Set(cars.map(car => car.company))];
+
+companies.forEach(company => {
+document.getElementById("companyFilter").innerHTML +=
+`<option value="${company}">${company}</option>`;
+});
+
+displayCars(cars);
+showComparison();
+
+</script>
+
+</body>
+</html>
